@@ -21,15 +21,15 @@ const HomeSection = () => {
     <SectionContainer>
       <Hero />
 
-      <CurrentFavTech />
-      <CurrentLearning />
-
       <div className="flex flex-col items-start w-full">
         <AboutMe />
 
         <CurrentTimeLineExp />
 
         <FavProjects />
+
+        <CurrentFavTech />
+        <CurrentLearning />
 
         <AnimationContainer customClassName="w-full flex flex-col gap-5 mb-8">
           <h2 className="mb-2 text-2xl font-bold tracking-tight text-white md:text-2xl text-start">
