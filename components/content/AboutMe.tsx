@@ -17,7 +17,7 @@ const AboutMe = () => {
           <>
             A web developer and IT enthusiast with over +
             {calculateDuration('2022-01-01', undefined, false, 'en')} of
-            experience as a Web Developer (PHP Developer, Laravel, and MERN
+            experience as a Web Developer (PHP Developer, Laravel, and PERN
             Stack Developer) with satisfying results. Also experienced as a Tech
             Lead in a full-stack web project for the final program of Kampus
             Merdeka Batch 6 at Binar Academy and as a Backend Developer in
@@ -28,14 +28,14 @@ const AboutMe = () => {
             campus library system, a flight ticket booking system, a stock
             management REST API, and many more. Feel free to check out my
             project section or visit my GitHub profile for more details.
-            Proficient in web development technologies such as MERN (MongoDB,
+            Proficient in web development technologies such as PERN (PostgreSQL,
             Express, React, Node) and experienced in Next.js, Nest.js, and
             Laravel.
           </>,
           <>
             Web developer dan pegiat IT dengan pengalaman lebih dari{' '}
             {calculateDuration('2022-01-01', undefined, false, 'id')} sebagai
-            Web Developer (PHP Developer, Laravel, dan MERN Stack Developer)
+            Web Developer (PHP Developer, Laravel, dan PERN Stack Developer)
             dengan hasil yang memuaskan. Pernah menjadi Tech Lead pada proyek
             web full-stack untuk program akhir Kampus Merdeka Batch 6 di Binar
             Academy, serta Backend Developer pada Kampus Merdeka Batch 7 di
@@ -45,8 +45,8 @@ const AboutMe = () => {
             diselesaikan, di antaranya sistem perpustakaan kampus, sistem
             pemesanan tiket pesawat, REST API manajemen stok, dan masih banyak
             lagi. Silakan lihat bagian proyek atau kunjungi profil GitHub saya
-            untuk detailnya. Terbiasa dengan teknologi web seperti MERN
-            (MongoDB, Express, React, Node) dan berpengalaman dengan Next.js,
+            untuk detailnya. Terbiasa dengan teknologi web seperti PERN
+            (PostgreSQL, Express, React, Node) dan berpengalaman dengan Next.js,
             Nest.js, serta Laravel.
           </>
         )}
