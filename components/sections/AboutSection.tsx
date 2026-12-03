@@ -24,7 +24,7 @@ const AboutSection = () => {
               <>
                 A web developer and IT enthusiast with over +
                 {calculateDuration('2022-01-01', undefined, false, 'en')} of
-                experience as a Web Developer (PHP Developer, Laravel, and MERN
+                experience as a Web Developer (PHP Developer, Laravel, and PERN
                 Stack Developer) with satisfying results. Also experienced as a
                 Tech Lead in a full-stack web project for the final program of
                 Kampus Merdeka Batch 6 at Binar Academy and as a Backend
@@ -36,13 +36,13 @@ const AboutSection = () => {
                 flight ticket booking system, a stock management REST API, and
                 many more. Feel free to check out my project section or visit my
                 GitHub profile for more details. Proficient in web development
-                technologies such as MERN (MongoDB, Express, React, Node) and
+                technologies such as PERN (PostgreSQL, Express, React, Node) and
                 experienced in Next.js, Nest.js, and Laravel.
               </>,
               <>
                 Web developer dan pegiat IT dengan pengalaman lebih dari{' '}
                 {calculateDuration('2022-01-01', undefined, false, 'id')}{' '}
-                sebagai Web Developer (PHP Developer, Laravel, dan MERN Stack
+                sebagai Web Developer (PHP Developer, Laravel, dan PERN Stack
                 Developer) dengan hasil yang memuaskan. Pernah menjadi Tech Lead
                 pada proyek web full-stack untuk program akhir Kampus Merdeka
                 Batch 6 di Binar Academy, serta Backend Developer pada Kampus
@@ -53,7 +53,7 @@ const AboutSection = () => {
                 perpustakaan kampus, sistem pemesanan tiket pesawat, REST API
                 manajemen stok, dan masih banyak lagi. Silakan lihat bagian
                 proyek atau kunjungi profil GitHub saya untuk detailnya.
-                Terbiasa dengan teknologi web seperti MERN (MongoDB, Express,
+                Terbiasa dengan teknologi web seperti PERN (PostgreSQL, Express,
                 React, Node) dan berpengalaman dengan Next.js, Nest.js, serta
                 Laravel.
               </>
@@ -86,7 +86,7 @@ const AboutSection = () => {
                 I have a solid experience in web, mobile, and desktop Frontend
                 development, using frameworks and technologies such as "React,
                 Next.js, Vue, Laravel, and Nest". I also have skills in Backend
-                development with "Node", Express and MongoDB. UX design with
+                development with "Node", Express and PostgreSQL. UX design with
                 "Figma" always following the best practices of prototyping and
                 coding, clean architecture, "SOLID" principles, GitFlow, and
                 agile methodologies.
@@ -95,7 +95,7 @@ const AboutSection = () => {
                 Saya memiliki pengalaman yang solid dalam pengembangan frontend
                 web, mobile, dan desktop menggunakan framework dan teknologi
                 seperti React, Next.js, Vue, Laravel, dan Nest. Saya juga
-                memiliki kemampuan backend dengan Node, Express, dan MongoDB,
+                memiliki kemampuan backend dengan Node, Express, dan PostgreSQL,
                 serta desain UX dengan Figma, dengan selalu mengikuti praktik
                 terbaik prototyping dan coding, clean architecture, prinsip
                 SOLID, GitFlow, dan metodologi agile.

@@ -112,14 +112,14 @@ const CurrentTimeLineExp = () => {
               fostering a collaborative and productive work environment while
               driving the company's growth and success in the competitive tech
               industry.
-              {/* tech stack MERN/Next */}
+              {/* tech stack PERN/Next */}
               And as a full-stack developer, I am proficient in both frontend
-              and backend technologies, including the MERN stack (MongoDB,
+              and backend technologies, including the PERN stack (PostgreSQL,
               Express.js, React, Node.js), Next.js and other frameworks and
               databases. I am dedicated to delivering high-quality software
               solutions that meet the needs of our clients and users.
             </>,
-            'Sebagai CEO sekaligus full-stack developer di Janji Ngoding, saya bertanggung jawab mengawasi pengembangan dan arah strategis perusahaan. Saya memimpin tim developer membangun aplikasi web inovatif dan memastikan produk memenuhi standar kualitas serta performa yang tinggi. Peran saya mencakup coding dan kepemimpinan teknis, pengembangan bisnis, hubungan klien, hingga manajemen perusahaan. Sebagai full-stack developer, saya menguasai teknologi frontend dan backend, termasuk MERN stack (MongoDB, Express.js, React, Node.js), Next.js, serta framework dan database lainnya. Saya berkomitmen menghadirkan solusi software berkualitas yang memenuhi kebutuhan klien dan pengguna.'
+            'Sebagai CEO sekaligus full-stack developer di Janji Ngoding, saya bertanggung jawab mengawasi pengembangan dan arah strategis perusahaan. Saya memimpin tim developer membangun aplikasi web inovatif dan memastikan produk memenuhi standar kualitas serta performa yang tinggi. Peran saya mencakup coding dan kepemimpinan teknis, pengembangan bisnis, hubungan klien, hingga manajemen perusahaan. Sebagai full-stack developer, saya menguasai teknologi frontend dan backend, termasuk PERN stack (PostgreSQL, Express.js, React, Node.js), Next.js, serta framework dan database lainnya. Saya berkomitmen menghadirkan solusi software berkualitas yang memenuhi kebutuhan klien dan pengguna.'
           )}
         </TimelineEvent.Description>
       </TimelineEvent>
@@ -368,9 +368,9 @@ const CurrentTimeLineExp = () => {
               As a 5-month intern in the "MSIB Kampus Merdeka Batch 6" program
               at Binar Academy, the participant successfully transitioned into a
               full-stack web developer. Throughout the program, they actively
-              learned and built various websites utilizing the MERN stack
-              (MongoDB, Express, React, Node.js) and additional technologies to
-              enhance application performance and reliability. The intern has
+              learned and built various websites utilizing the PERN stack
+              (PostgreSQL, Express, React, Node.js) and additional technologies
+              to enhance application performance and reliability. The intern has
               successfully completed numerous projects both independently and
               collaboratively within a team. A notable achievement includes the
               development of a Restful API and an airline ticket booking
@@ -378,7 +378,7 @@ const CurrentTimeLineExp = () => {
               with a payment gateway. This project was successfully completed
               with highly satisfactory results.
             </>,
-            'Magang selama 5 bulan dalam program MSIB Kampus Merdeka Batch 6 di Binar Academy dan berhasil bertransisi menjadi full-stack web developer. Aktif belajar dan membangun berbagai website dengan MERN stack (MongoDB, Express, React, Node.js) serta teknologi tambahan untuk meningkatkan performa dan keandalan aplikasi. Menyelesaikan banyak proyek secara mandiri maupun tim, di antaranya RESTful API dan website pemesanan tiket pesawat dengan fitur booking dan pembayaran yang terintegrasi payment gateway. Program diselesaikan dengan hasil yang sangat memuaskan.'
+            'Magang selama 5 bulan dalam program MSIB Kampus Merdeka Batch 6 di Binar Academy dan berhasil bertransisi menjadi full-stack web developer. Aktif belajar dan membangun berbagai website dengan PERN stack (PostgreSQL, Express, React, Node.js) serta teknologi tambahan untuk meningkatkan performa dan keandalan aplikasi. Menyelesaikan banyak proyek secara mandiri maupun tim, di antaranya RESTful API dan website pemesanan tiket pesawat dengan fitur booking dan pembayaran yang terintegrasi payment gateway. Program diselesaikan dengan hasil yang sangat memuaskan.'
           )}
         </TimelineEvent.Description>
       </TimelineEvent>
