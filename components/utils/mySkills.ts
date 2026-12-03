@@ -3,30 +3,30 @@ export const skills = [
     title: 'Languages',
     titleId: 'Bahasa pemrograman',
     techs: [
-      'HTML',
-      'CSS',
       'JavaScript',
       'TypeScript',
+      'Go',
+      'Rust',
       'PHP',
       'Python',
       'Java',
-      'Go',
-      'Rust'
+      'HTML',
+      'CSS'
     ]
   },
   {
     title: 'Frameworks and libraries',
     titleId: 'Framework dan library',
     techs: [
-      'jQuery',
-      'Vue',
       'React',
       'Next',
-      'Laravel',
-      'Nest',
       'Express',
+      'Nest',
+      'Vue',
       'Echo',
-      'Axum'
+      'Axum',
+      'Laravel',
+      'jQuery'
     ]
   },
   {
