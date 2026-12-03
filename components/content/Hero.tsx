@@ -42,7 +42,7 @@ const Hero = () => {
           </span>
           Developer
         </h2>
-        <div className="flex flex-row items-center gap-4 lg:items-start mb-4">
+        <div className="flex flex-row flex-wrap justify-center items-center gap-4 lg:justify-start lg:items-start mb-4">
           <a
             href="https://drive.google.com/drive/folders/1f1TBrdYjTWhYcreHDA0HHVst0QS3urY9?usp=sharing"
             target="_blank"
@@ -89,6 +89,14 @@ const Hero = () => {
               />
             </svg>
             {t('Connect', 'Hubungi')}
+          </a>
+          <a
+            href="https://www.upwork.com/freelancers/~0142c77e936c28e30a?mp_source=share"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 px-4 py-2 font-bold transition bg-green-700 rounded-lg text-white hover:bg-green-800"
+          >
+            Upwork
           </a>
         </div>
       </AnimationContainer>
