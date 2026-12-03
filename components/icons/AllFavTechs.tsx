@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const animation = {
   hide: { x: -8, opacity: 0 },
@@ -11,6 +12,7 @@ const animation = {
 };
 
 const AllFavTechs = () => {
+  const { t } = useLanguage();
   return (
     <>
       <motion.p
@@ -19,7 +21,7 @@ const AllFavTechs = () => {
         animate={animation.show}
         transition={{ delay: 0.6 }}
       >
-        Current favorite stack
+        {t('Current favorite stack', 'Stack favorit saat ini')}
       </motion.p>
 
       <motion.ul
