@@ -1,47 +1,53 @@
 'use client';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import AnimationContainer from '../utils/AnimationContainer';
+import { calculateDuration } from './CurrentTimeLineExp';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const Hero = () => {
   const { t } = useLanguage();
-  const roles = ['Backend', 'Fullstack', 'JavaScript', 'TypeScript', 'Go'];
-  const [index, setIndex] = useState(0);
+  const years = parseInt(calculateDuration('2022-01-01'), 10);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prevIndex) => (prevIndex + 1) % roles.length);
-    }, 2000);
-
-    return () => clearInterval(interval);
-  }, []);
+  const highlights = [
+    { value: `${years}+`, label: t('Years of experience', 'Tahun pengalaman') },
+    { value: '20+', label: t('Projects built', 'Proyek dikerjakan') },
+    {
+      value: '5+',
+      label: t('Companies and clients', 'Perusahaan dan klien')
+    }
+  ];
 
   return (
-    <div className="flex flex-col-reverse items-center justify-between w-full lg:flex-row">
+    <div className="flex flex-col-reverse items-center justify-between w-full mb-16 lg:flex-row">
       <AnimationContainer customClassName="flex flex-col items-center justify-between lg:items-start p-0 lg:pr-8">
         <h1 className="mx-auto mb-3 text-3xl font-bold tracking-tight text-center text-white lg:text-5xl lg:text-start lg:mx-0">
           Viery Nugroho
         </h1>
 
-        <h2 className="flex items-center gap-2 mx-auto mb-8 text-gray-200 text-1xl lg:text-1xl lg:mx-0 lg:justify-start">
-          <span className="relative min-w-[96px] h-[24px] inline-block text-left">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={roles[index]}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.5 }}
-                className="absolute left-0 w-full font-semibold"
-              >
-                {roles[index]}
-              </motion.span>
-            </AnimatePresence>
-          </span>
-          Developer
+        <h2 className="mx-auto mb-3 text-lg font-semibold text-center text-gray-200 lg:mx-0 lg:text-start">
+          Software Developer
         </h2>
+
+        <p className="mb-6 text-base text-center text-gray-400 lg:text-start">
+          {t(
+            `${years}+ years of experience building and maintaining web applications for companies and clients, from development to deployment, including leading a team and assisting in university classes.`,
+            `Berpengalaman ${years}+ tahun membangun dan memelihara aplikasi web untuk perusahaan dan klien, mulai dari pengembangan hingga deployment, termasuk memimpin tim dan menjadi asisten dosen.`
+          )}
+        </p>
+
+        <dl className="flex justify-center w-full gap-8 mb-8 lg:justify-start">
+          {highlights.map(({ value, label }) => (
+            <div
+              key={label}
+              className="flex flex-col-reverse items-center lg:items-start"
+            >
+              <dt className="text-sm text-center text-gray-500 lg:text-start">
+                {label}
+              </dt>
+              <dd className="m-0 text-3xl font-bold text-white">{value}</dd>
+            </div>
+          ))}
+        </dl>
         <div className="flex flex-row flex-wrap justify-center items-center gap-4 lg:justify-start lg:items-start mb-4">
           <a
             href="https://drive.google.com/drive/folders/1f1TBrdYjTWhYcreHDA0HHVst0QS3urY9?usp=sharing"
@@ -101,7 +107,7 @@ const Hero = () => {
         </div>
       </AnimationContainer>
 
-      <AnimationContainer customClassName="w-[80px] sm:w-[176px] relative mb-6 lg:mb-0">
+      <AnimationContainer customClassName="w-[80px] sm:w-[176px] shrink-0 relative mb-6 lg:mb-0">
         <Image
           alt="Viery Nugroho"
           height={176}
