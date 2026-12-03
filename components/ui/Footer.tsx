@@ -152,7 +152,7 @@ const Footer = () => {
             {t('Contact', 'Kontak')}
           </Link>
 
-          <ExternalLink href="https://drive.google.com/file/d/13WwHm_Sg2pqFiY-zkYAJVxHPvTzJ2iMA/view?usp=sharing">
+          <ExternalLink href="https://drive.google.com/drive/folders/1f1TBrdYjTWhYcreHDA0HHVst0QS3urY9?usp=sharing">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 20 20"
