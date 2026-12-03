@@ -3,8 +3,10 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import AnimationContainer from '../utils/AnimationContainer';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const Hero = () => {
+  const { t } = useLanguage();
   const roles = ['Backend', 'Fullstack', 'JavaScript'];
   const [index, setIndex] = useState(0);
 
@@ -59,10 +61,10 @@ const Hero = () => {
                 clipRule="evenodd"
               />
             </svg>
-            Download CV
+            {t('Download CV', 'Unduh CV')}
           </a>
           <a
-            href="https://linkedin.com/in/vierynugroho"
+            href="https://www.linkedin.com/in/viery-nugroho/"
             target="_blank"
             className="flex items-center gap-2 px-4 py-2 font-bold transition bg-blue-600 rounded-lg text-white hover:bg-blue-700"
           >
@@ -86,7 +88,7 @@ const Hero = () => {
                 d="M17 8h3m-1.5-1.5v3"
               />
             </svg>
-            Connect
+            {t('Connect', 'Hubungi')}
           </a>
         </div>
       </AnimationContainer>

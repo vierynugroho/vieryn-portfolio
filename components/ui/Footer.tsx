@@ -1,8 +1,12 @@
+'use client';
+
+import { useLanguage } from '../i18n/LanguageContext';
 import Link from 'next/link';
 import AnimationContainer from '../utils/AnimationContainer';
 import ExternalLink from './ExternalLink';
 
 const Footer = () => {
+  const { t } = useLanguage();
   return (
     <footer className="flex flex-col items-center justify-center w-full mx-auto lg:max-w-screen-md">
       <hr className="w-full mb-8 border-gray-800 border-1" />
@@ -25,7 +29,7 @@ const Footer = () => {
                 clipRule="evenodd"
               />
             </svg>
-            Home
+            {t('Home', 'Beranda')}
           </Link>
 
           <Link
@@ -40,7 +44,7 @@ const Footer = () => {
             >
               <path d="M10 8a3 3 0 100-6 3 3 0 000 6zM3.465 14.493a1.23 1.23 0 00.41 1.412A9.957 9.957 0 0010 18c2.31 0 4.438-.784 6.131-2.1.43-.333.604-.903.408-1.41a7.002 7.002 0 00-13.074.003z" />
             </svg>
-            About
+            {t('About', 'Tentang')}
           </Link>
 
           <Link
@@ -59,7 +63,7 @@ const Footer = () => {
                 clipRule="evenodd"
               />
             </svg>
-            Projects
+            {t('Projects', 'Proyek')}
           </Link>
         </div>
 
@@ -145,7 +149,7 @@ const Footer = () => {
                 clipRule="evenodd"
               />
             </svg>
-            Contact
+            {t('Contact', 'Kontak')}
           </Link>
 
           <ExternalLink href="https://drive.google.com/file/d/13WwHm_Sg2pqFiY-zkYAJVxHPvTzJ2iMA/view?usp=sharing">
@@ -161,7 +165,7 @@ const Footer = () => {
                 clipRule="evenodd"
               />
             </svg>
-            My CV
+            {t('My CV', 'CV Saya')}
           </ExternalLink>
         </div>
       </AnimationContainer>

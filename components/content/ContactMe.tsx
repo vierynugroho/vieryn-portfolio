@@ -1,13 +1,17 @@
+'use client';
+
+import { useLanguage } from '../i18n/LanguageContext';
 import AnimationContainer from '../utils/AnimationContainer';
 
 const ContactMe = () => {
+  const { t } = useLanguage();
   return (
     <AnimationContainer customClassName="w-full">
       <h2
         className="mb-8 text-2xl font-bold tracking-tight text-center text-white md:text-2xl lg:text-start"
         id="contact"
       >
-        Contact me
+        {t('Contact me', 'Hubungi saya')}
       </h2>
 
       <div className="flex flex-col items-center justify-between w-full max-w-screen-xl mx-auto">
@@ -30,11 +34,11 @@ const ContactMe = () => {
           >
             <div>
               <label className="sr-only" htmlFor="name">
-                Name
+                {t('Name', 'Nama')}
               </label>
               <input
                 className="w-full p-3 text-base text-white transition bg-black border border-gray-900 rounded outline-none focus:border-gray-800 ease"
-                placeholder="Name"
+                placeholder={t('Name', 'Nama')}
                 type="text"
                 id="name"
                 name="name"
@@ -59,11 +63,11 @@ const ContactMe = () => {
 
               <div>
                 <label className="sr-only" htmlFor="phone">
-                  Phone
+                  {t('Phone', 'Telepon')}
                 </label>
                 <input
                   className="w-full p-3 text-base text-white transition bg-black border border-gray-900 rounded outline-none focus:border-gray-800 ease no-spinner"
-                  placeholder="Phone"
+                  placeholder={t('Phone', 'Telepon')}
                   type="number"
                   id="phone"
                   name="phone"
@@ -77,11 +81,11 @@ const ContactMe = () => {
 
             <div>
               <label className="sr-only" htmlFor="message">
-                Message
+                {t('Message', 'Pesan')}
               </label>
               <textarea
                 className="w-full h-32 p-3 text-base text-white transition bg-black border border-gray-900 rounded outline-none focus:border-gray-800 ease"
-                placeholder="Message"
+                placeholder={t('Message', 'Pesan')}
                 id="message"
                 name="message"
                 required
@@ -92,7 +96,9 @@ const ContactMe = () => {
               type="submit"
               className="flex items-center justify-center px-5 py-3 mx-auto text-white transition bg-gray-600 rounded shadow-sm hover:bg-gray-900 ease"
             >
-              <span className="text-base font-medium">Send</span>
+              <span className="text-base font-medium">
+                {t('Send', 'Kirim')}
+              </span>
 
               <svg
                 xmlns="http://www.w3.org/2000/svg"
