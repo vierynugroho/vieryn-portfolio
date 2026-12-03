@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import HeaderAnimation from '../utils/HeaderAnimation';
 import MobileMenuNav from './MobileMenuNav';
-import NavItem from './NavItem';
+import LinksNav from './LinksNav';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const Header = () => {
   return (
@@ -15,10 +16,12 @@ const Header = () => {
           </h1>
         </div>
 
-        <div className="ml-[-0.80rem]">
+        <div className="flex items-center gap-1">
+          <LanguageSwitcher />
+
           <MobileMenuNav />
 
-          <NavItem />
+          <LinksNav />
         </div>
       </nav>
     </HeaderAnimation>

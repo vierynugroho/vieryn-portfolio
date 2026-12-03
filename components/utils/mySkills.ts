@@ -1,14 +1,37 @@
 export const skills = [
   {
     title: 'Languages',
-    techs: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'PHP', 'Python', 'Java']
+    titleId: 'Bahasa pemrograman',
+    techs: [
+      'JavaScript',
+      'TypeScript',
+      'Go',
+      'Rust',
+      'PHP',
+      'Python',
+      'Java',
+      'HTML',
+      'CSS'
+    ]
   },
   {
     title: 'Frameworks and libraries',
-    techs: ['jQuery', 'Vue', 'React', 'Next', 'Laravel', 'Nest']
+    titleId: 'Framework dan library',
+    techs: [
+      'React',
+      'Next',
+      'Express',
+      'Nest',
+      'Vue',
+      'Echo',
+      'Axum',
+      'Laravel',
+      'jQuery'
+    ]
   },
   {
     title: 'Preprocessors, css style, component and motion libraries',
+    titleId: 'Preprocessor, CSS, library komponen dan animasi',
     techs: [
       'EJS',
       'Scss',
@@ -20,11 +43,12 @@ export const skills = [
       'NextUI',
       'Framer Motion',
       'Shadcn',
-      'DaishyUI'
+      'DaisyUI'
     ]
   },
   {
     title: 'Backend stack',
+    titleId: 'Stack backend',
     techs: [
       'noSQL',
       'Node.js',
@@ -35,20 +59,26 @@ export const skills = [
       'Supabase',
       'Payment Gateway',
       'PostgreSQL',
-      'Message Broker (BullMQ, Redis)',
+      'MySQL',
+      'Redis',
+      'Message Broker (RabbitMQ, BullMQ)',
+      'Socket.IO',
       'Prisma',
       'TypeORM',
       'Sequelize',
-      'Docker',
-      'RESTful API'
+      'SQLx',
+      'RESTful API',
+      'Zod'
     ]
   },
   {
     title: 'Frontend stack',
-    techs: ['ReactJS', 'NextJS']
+    titleId: 'Stack frontend',
+    techs: ['ReactJS', 'NextJS', 'TanStack Query', 'React Hook Form', 'Zustand']
   },
   {
     title: 'Softwares and tools',
+    titleId: 'Software dan tools',
     techs: [
       'VS Code',
       'Jira',
@@ -61,15 +91,38 @@ export const skills = [
       'Elementor',
       'Docker',
       'Canva',
-      'Postman'
+      'Postman',
+      'Apidog',
+      'ClickUp',
+      'Sentry'
+    ]
+  },
+  {
+    title: 'Cloud, DevOps and testing',
+    titleId: 'Cloud, DevOps, dan testing',
+    techs: ['AWS', 'GCP', 'GitHub Actions', 'PM2', 'SSH', 'Jest', 'Vitest']
+  },
+  {
+    title: 'AI-assisted development (supporting tools)',
+    titleId: 'Pemanfaatan AI sebagai tools pendukung',
+    techs: [
+      'Claude Code',
+      'MCP (Model Context Protocol)',
+      'Prompt Engineering',
+      'AI-assisted Debugging',
+      'AI-assisted Code Review',
+      'AI-assisted Documentation',
+      'Task Planning with AI'
     ]
   },
   {
     title: 'Agile methodologies and coding principles',
+    titleId: 'Metodologi agile dan prinsip coding',
     techs: ['GitFlow', 'SCRUM', 'Clean Code', 'SOLID', 'Clean Architecture']
   },
   {
     title: 'Currently or interest in learning...',
-    techs: ['Nest', 'GraphQL', 'Socket.IO', 'Docker', 'Next']
+    titleId: 'Sedang atau ingin dipelajari...',
+    techs: ['Rust']
   }
 ];
