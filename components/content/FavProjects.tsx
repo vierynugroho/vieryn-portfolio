@@ -21,8 +21,9 @@ const useStyles = createStyles((theme: any) => ({
     justifyContent: 'space-between',
     alignItems: 'flex-center',
     padding: '10px',
-    backgroundSize: 'cover',
-    backgroundPosition: 'center'
+    textAlign: 'left',
+    border: '1px solid #1f2937',
+    backgroundColor: '#0b0b0d'
   },
 
   title: {
@@ -40,22 +41,31 @@ const useStyles = createStyles((theme: any) => ({
   }
 }));
 
+// Latar dibuat dari CSS agar tidak bergantung pada hosting gambar eksternal
+const cardBackgrounds = [
+  'linear-gradient(135deg, #1e3a8a 0%, #0b0b0d 70%)',
+  'linear-gradient(135deg, #065f46 0%, #0b0b0d 70%)',
+  'linear-gradient(135deg, #7c2d12 0%, #0b0b0d 70%)',
+  'linear-gradient(135deg, #581c87 0%, #0b0b0d 70%)'
+];
+
 interface CardProps {
-  image: string;
+  background: string;
   title: string;
   category: string;
   repo: string;
   link: string;
 }
 
-const Card = ({ image, title, category, repo, link }: CardProps) => {
+const Card = ({ background, title, category, repo, link }: CardProps) => {
   const { classes } = useStyles();
 
   return (
     <Paper
       shadow="md"
       radius="md"
-      style={{ backgroundImage: `url(${image})` }}
+      p={20}
+      style={{ backgroundImage: background }}
       className={classes.card}
     >
       <div>
@@ -115,16 +125,12 @@ const Card = ({ image, title, category, repo, link }: CardProps) => {
 
 const favProjects = [
   {
-    image:
-      'https://media-hosting.imagekit.io//665be90467bf4330/Viery%20NUGROHO.png?Expires=1835392936&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=e4K1mPz1oSg6pyoRgtboOGG4RV0hC0~appatDy7GiaODSSO0g1Wob1e~qyKOvagBPL~NRdDvkKIDPpauAIKeNWmEyVDhxlVUB0iX5rz8Ukm7Gjo02d6KOJx1esH32BsVAq3-sSkKNoRHe6ZsDdqGOU6WFxA4GS1je90vsVUnAZOqqQoKFjnGxqagn5itotuVgPQ5DzZOsFrxw21SMcdnC2rtOSQofficq9LB6p6fvG~zr9tZPy2C7yVYpGRpC3RCCWZ47W8OaEceP1vRWMIn3Udioco-8oyepCVr3bXLyAfjPvFa1-qrRqXgtOWJoTgNSnHZr2ExjikIfnas2eIz1w__',
     title: 'Motorcycle Rental Platform',
     category: 'typescript - expressJS - NextJS - prisma - bullMQ - rental',
     repo: '',
     link: ''
   },
   {
-    image:
-      'https://media-hosting.imagekit.io//665be90467bf4330/Viery%20NUGROHO.png?Expires=1835392936&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=e4K1mPz1oSg6pyoRgtboOGG4RV0hC0~appatDy7GiaODSSO0g1Wob1e~qyKOvagBPL~NRdDvkKIDPpauAIKeNWmEyVDhxlVUB0iX5rz8Ukm7Gjo02d6KOJx1esH32BsVAq3-sSkKNoRHe6ZsDdqGOU6WFxA4GS1je90vsVUnAZOqqQoKFjnGxqagn5itotuVgPQ5DzZOsFrxw21SMcdnC2rtOSQofficq9LB6p6fvG~zr9tZPy2C7yVYpGRpC3RCCWZ47W8OaEceP1vRWMIn3Udioco-8oyepCVr3bXLyAfjPvFa1-qrRqXgtOWJoTgNSnHZr2ExjikIfnas2eIz1w__',
     title: 'Catering Ordering System',
     category:
       'javascript - expressJS - NextJS - prisma - postgreSQL - catering',
@@ -132,32 +138,24 @@ const favProjects = [
     link: ''
   },
   {
-    image:
-      'https://media-hosting.imagekit.io//665be90467bf4330/Viery%20NUGROHO.png?Expires=1835392936&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=e4K1mPz1oSg6pyoRgtboOGG4RV0hC0~appatDy7GiaODSSO0g1Wob1e~qyKOvagBPL~NRdDvkKIDPpauAIKeNWmEyVDhxlVUB0iX5rz8Ukm7Gjo02d6KOJx1esH32BsVAq3-sSkKNoRHe6ZsDdqGOU6WFxA4GS1je90vsVUnAZOqqQoKFjnGxqagn5itotuVgPQ5DzZOsFrxw21SMcdnC2rtOSQofficq9LB6p6fvG~zr9tZPy2C7yVYpGRpC3RCCWZ47W8OaEceP1vRWMIn3Udioco-8oyepCVr3bXLyAfjPvFa1-qrRqXgtOWJoTgNSnHZr2ExjikIfnas2eIz1w__',
     title: 'SaaS Stock Management',
     category: 'typescript - NextJS - postgreSQL - multi tenant',
     repo: '',
     link: ''
   },
   {
-    image:
-      'https://media-hosting.imagekit.io//665be90467bf4330/Viery%20NUGROHO.png?Expires=1835392936&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=e4K1mPz1oSg6pyoRgtboOGG4RV0hC0~appatDy7GiaODSSO0g1Wob1e~qyKOvagBPL~NRdDvkKIDPpauAIKeNWmEyVDhxlVUB0iX5rz8Ukm7Gjo02d6KOJx1esH32BsVAq3-sSkKNoRHe6ZsDdqGOU6WFxA4GS1je90vsVUnAZOqqQoKFjnGxqagn5itotuVgPQ5DzZOsFrxw21SMcdnC2rtOSQofficq9LB6p6fvG~zr9tZPy2C7yVYpGRpC3RCCWZ47W8OaEceP1vRWMIn3Udioco-8oyepCVr3bXLyAfjPvFa1-qrRqXgtOWJoTgNSnHZr2ExjikIfnas2eIz1w__',
     title: 'SaaS School Scheduling',
     category: 'typescript - NextJS - mongoDB - multi tenant',
     repo: '',
     link: ''
   },
   {
-    image:
-      'https://media-hosting.imagekit.io//665be90467bf4330/Viery%20NUGROHO.png?Expires=1835392936&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=e4K1mPz1oSg6pyoRgtboOGG4RV0hC0~appatDy7GiaODSSO0g1Wob1e~qyKOvagBPL~NRdDvkKIDPpauAIKeNWmEyVDhxlVUB0iX5rz8Ukm7Gjo02d6KOJx1esH32BsVAq3-sSkKNoRHe6ZsDdqGOU6WFxA4GS1je90vsVUnAZOqqQoKFjnGxqagn5itotuVgPQ5DzZOsFrxw21SMcdnC2rtOSQofficq9LB6p6fvG~zr9tZPy2C7yVYpGRpC3RCCWZ47W8OaEceP1vRWMIn3Udioco-8oyepCVr3bXLyAfjPvFa1-qrRqXgtOWJoTgNSnHZr2ExjikIfnas2eIz1w__',
     title: 'E-Rapor Kurikulum Merdeka',
     category: 'typescript - NextJS - backend - api - frontend - postgreSQL',
     repo: 'https://github.com/vierynugroho/e-Rapor-Kurikulum-Merdeka',
     link: 'https://e-rapor-kurikulum-merdeka.vercel.app/'
   },
   {
-    image:
-      'https://media-hosting.imagekit.io//665be90467bf4330/Viery%20NUGROHO.png?Expires=1835392936&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=e4K1mPz1oSg6pyoRgtboOGG4RV0hC0~appatDy7GiaODSSO0g1Wob1e~qyKOvagBPL~NRdDvkKIDPpauAIKeNWmEyVDhxlVUB0iX5rz8Ukm7Gjo02d6KOJx1esH32BsVAq3-sSkKNoRHe6ZsDdqGOU6WFxA4GS1je90vsVUnAZOqqQoKFjnGxqagn5itotuVgPQ5DzZOsFrxw21SMcdnC2rtOSQofficq9LB6p6fvG~zr9tZPy2C7yVYpGRpC3RCCWZ47W8OaEceP1vRWMIn3Udioco-8oyepCVr3bXLyAfjPvFa1-qrRqXgtOWJoTgNSnHZr2ExjikIfnas2eIz1w__',
     title: 'Backend - Flight Ticketing',
     category:
       'javascript - expressJS - backend - api - expressJS - payment gateway - postgreSQL',
@@ -165,8 +163,6 @@ const favProjects = [
     link: 'https://github.com/vierynugroho/airfly-backend'
   },
   {
-    image:
-      'https://media-hosting.imagekit.io//665be90467bf4330/Viery%20NUGROHO.png?Expires=1835392936&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=e4K1mPz1oSg6pyoRgtboOGG4RV0hC0~appatDy7GiaODSSO0g1Wob1e~qyKOvagBPL~NRdDvkKIDPpauAIKeNWmEyVDhxlVUB0iX5rz8Ukm7Gjo02d6KOJx1esH32BsVAq3-sSkKNoRHe6ZsDdqGOU6WFxA4GS1je90vsVUnAZOqqQoKFjnGxqagn5itotuVgPQ5DzZOsFrxw21SMcdnC2rtOSQofficq9LB6p6fvG~zr9tZPy2C7yVYpGRpC3RCCWZ47W8OaEceP1vRWMIn3Udioco-8oyepCVr3bXLyAfjPvFa1-qrRqXgtOWJoTgNSnHZr2ExjikIfnas2eIz1w__',
     title: 'Classic Cryptography',
     category:
       'javascript - npm - package - caesar cipher - exhaustive key search',
@@ -174,8 +170,6 @@ const favProjects = [
     link: 'https://www.npmjs.com/package/classic-cryptography'
   },
   {
-    image:
-      'https://media-hosting.imagekit.io//665be90467bf4330/Viery%20NUGROHO.png?Expires=1835392936&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=e4K1mPz1oSg6pyoRgtboOGG4RV0hC0~appatDy7GiaODSSO0g1Wob1e~qyKOvagBPL~NRdDvkKIDPpauAIKeNWmEyVDhxlVUB0iX5rz8Ukm7Gjo02d6KOJx1esH32BsVAq3-sSkKNoRHe6ZsDdqGOU6WFxA4GS1je90vsVUnAZOqqQoKFjnGxqagn5itotuVgPQ5DzZOsFrxw21SMcdnC2rtOSQofficq9LB6p6fvG~zr9tZPy2C7yVYpGRpC3RCCWZ47W8OaEceP1vRWMIn3Udioco-8oyepCVr3bXLyAfjPvFa1-qrRqXgtOWJoTgNSnHZr2ExjikIfnas2eIz1w__',
     title: 'Backend - internet service provider',
     category: 'decision support system - nodeJS - expressJS - postgreSQL - AHP',
     repo: 'https://github.com/vierynugroho/SPK-internet-service-provider',
@@ -191,9 +185,12 @@ const FavProjects = () => {
 
   const mobile = useMediaQuery(`(max-width: ${theme.breakpoints.sm}px)`);
 
-  const slides = favProjects.map((item) => (
+  const slides = favProjects.map((item, index) => (
     <Carousel.Slide key={item.title}>
-      <Card {...item} />
+      <Card
+        {...item}
+        background={cardBackgrounds[index % cardBackgrounds.length]}
+      />
     </Carousel.Slide>
   ));
 
