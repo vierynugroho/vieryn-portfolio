@@ -1,12 +1,17 @@
+'use client';
+
+import { useLanguage } from '../i18n/LanguageContext';
 import classNames from 'classnames';
 import AnimationContainer from '../utils/AnimationContainer';
 import { TimelineEventProps } from '@/types';
 
 export const Timeline = ({ children }: { children: React.ReactNode }) => {
+  const { t } = useLanguage();
+
   return (
     <AnimationContainer customClassName="w-full mb-16">
       <h2 className="font-bold text-2xl tracking-tight mb-8 text-white text-center lg:text-start">
-        Experience
+        {t('Experience', 'Pengalaman')}
       </h2>
 
       {children}

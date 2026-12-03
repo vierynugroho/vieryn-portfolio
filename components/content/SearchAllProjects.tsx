@@ -1,14 +1,77 @@
 'use client';
 
 import { useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 import CardProject from './CardProject';
 import AnimationContainer from '../utils/AnimationContainer';
-import { CardProjectProps } from '@/types';
 
 const allProjectsInfo = [
   {
+    id: '106',
+    title: 'Motorcycle Rental Platform',
+    des: 'Motorcycle rental platform with a customer website, admin dashboard, and backend API: bookings and extensions, motorbike units across multiple garages, renter document verification, payments, discounts, and notifications.',
+    desId:
+      'Platform sewa motor dengan website pelanggan, dashboard admin, dan API backend: pemesanan dan perpanjangan sewa, unit motor di banyak garasi, verifikasi dokumen penyewa, pembayaran, diskon, dan notifikasi.',
+    category: 'typescript - expressJS - NextJS - prisma - bullMQ - rental',
+    repo: '',
+    link: ''
+  },
+  {
+    id: '105',
+    title: 'Catering Ordering System',
+    des: 'Catering web application with a Next.js frontend and an Express API: menu and category management, orders with a daily quota per date, shipping, WhatsApp notifications, PDF invoices, and report export.',
+    desId:
+      'Aplikasi web katering dengan frontend Next.js dan API Express: pengelolaan menu dan kategori, pesanan dengan kuota harian per tanggal, pengiriman, notifikasi WhatsApp, invoice PDF, dan ekspor laporan.',
+    category:
+      'javascript - expressJS - NextJS - prisma - postgreSQL - catering',
+    repo: '',
+    link: ''
+  },
+  {
+    id: '104',
+    title: 'SaaS Stock Management',
+    des: 'Multi-brand SaaS for daily sales operations: products and stock, customers, orders, expenses, and reports, with Excel import and export, role-based access per brand, and subscription tiers.',
+    desId:
+      'SaaS multi-brand untuk operasional penjualan harian: produk dan stok, pelanggan, pesanan, pengeluaran, dan laporan, dengan impor dan ekspor Excel, hak akses berbasis peran per brand, serta paket langganan (tier).',
+    category: 'typescript - NextJS - postgreSQL - prisma - multi tenant - SaaS',
+    repo: '',
+    link: ''
+  },
+  {
+    id: '103',
+    title: 'SaaS School Scheduling',
+    des: 'Multi-school SaaS for building teaching schedules: manage teachers, subjects, and classes, set flexible lesson hours, detect teacher conflicts while editing, print or export to PDF, and back up data per school.',
+    desId:
+      'SaaS multi-sekolah untuk menyusun jadwal mengajar: kelola guru, mata pelajaran, dan kelas, atur jam pelajaran yang fleksibel, deteksi bentrok guru saat menyusun, cetak atau simpan PDF, serta backup data per sekolah.',
+    category: 'typescript - NextJS - mongoDB - multi tenant - SaaS',
+    repo: '',
+    link: ''
+  },
+  {
+    id: '102',
+    title: 'Shieldtag - Product Authentication (Work)',
+    des: 'Contributing to a product authentication platform that uses QR codes, working on backend APIs, web dashboards, and integrations. Company project, so the source code is private.',
+    desId:
+      'Berkontribusi pada platform autentikasi produk berbasis QR code, mengerjakan API backend, dashboard web, dan integrasi. Proyek perusahaan sehingga source code bersifat privat.',
+    category: 'typescript - expressJS - NextJS - mySQL - redis - work',
+    repo: '',
+    link: ''
+  },
+  {
+    id: '101',
+    title: 'QR Code Image Service (Work)',
+    des: 'Backend service that generates and exports QR code images, processing jobs through a message broker. Company project, so the source code is private.',
+    desId:
+      'Layanan backend untuk membuat dan mengekspor gambar QR code, dengan pemrosesan job melalui message broker. Proyek perusahaan sehingga source code bersifat privat.',
+    category: 'golang - rust - rabbitMQ - mySQL - backend - work',
+    repo: '',
+    link: ''
+  },
+  {
     id: '99',
     title: 'E-Rapor Kurikulum Merdeka',
+    desId:
+      'E-Rapor Kurikulum Merdeka adalah sistem e-rapor berbasis web yang dibangun dengan Next.js untuk mendukung proses penilaian siswa PAUD dalam kerangka Kurikulum Merdeka. Guru dapat mencatat, mengelola, dan mengevaluasi perkembangan anak secara efisien.',
     des: "E-Rapor Kurikulum Merdeka is a web-based e-rapor system built with Next.js to support the assessment process of early childhood education (PAUD) students under the Kurikulum Merdeka framework. This application enables teachers to record, manage, and evaluate children's development efficiently.",
     category: 'typescript - NextJS - backend - api - frontend - postgreSQL',
     repo: 'https://github.com/vierynugroho/e-Rapor-Kurikulum-Merdeka',
@@ -17,6 +80,8 @@ const allProjectsInfo = [
   {
     id: '1',
     title: 'Backend - Flight Ticketing',
+    desId:
+      'API backend untuk sistem pemesanan tiket pesawat: pencarian penerbangan, reservasi tiket, pembayaran, serta pengelolaan data penumpang dan maskapai.',
     des: 'Backend API for flight ticket booking system. Provides flight search, ticket reservation, payment, and passenger and airline data management features.',
     category:
       'javascript - expressJS - backend - api - expressJS - payment gateway - postgreSQL',
@@ -26,14 +91,18 @@ const allProjectsInfo = [
   {
     id: '2',
     title: 'Backend - Simple Banking System',
+    desId:
+      'API backend sederhana untuk sistem perbankan yang mendukung pengelolaan akun, transaksi, dan pencatatan saldo pengguna dengan aman.',
     des: 'Simple API backend for banking systems that supports account management, transactions, and user balance recording with optimal security.',
     category: 'javascript - expressJS - api - backend',
     repo: 'https://github.com/vierynugroho/banking-system',
-    link: 'https://github.com/vierynugroho/banking-systeme'
+    link: 'https://github.com/vierynugroho/banking-system'
   },
   {
     id: '3',
     title: 'Classic Cryptography',
+    desId:
+      'Package NPM untuk enkripsi dan dekripsi menggunakan algoritma Caesar Cipher dan metode exhaustive key search. Berguna untuk edukasi dan eksperimen keamanan data.',
     des: 'NPM package for encryption and decryption using Caesar Cipher algorithm and exhaustive key search method. Useful for data security education and experimentation.',
     category:
       'javascript - npm - package - caesar cipher - exhaustive key search',
@@ -43,6 +112,8 @@ const allProjectsInfo = [
   {
     id: '4',
     title: 'Puzzle Games',
+    desId:
+      'Kumpulan game puzzle interaktif berbasis web dengan beragam tantangan logika dan strategi.',
     des: 'A collection of interactive web-based puzzle games. Offering a variety of logic and strategy challenges with engaging gameplay.',
     category: 'javascript - html - css',
     repo: 'https://github.com/vierynugroho/multimedia-puzzle-games',
@@ -51,6 +122,8 @@ const allProjectsInfo = [
   {
     id: '5',
     title: 'Base RESTful API',
+    desId:
+      'Template dasar RESTful API dengan fitur autentikasi, CRUD, dan dokumentasi API menggunakan Swagger. Cocok sebagai boilerplate backend berbasis Node.js.',
     des: 'Basic RESTful API template with authentication, CRUD, and API documentation features using Swagger. Suitable as a boilerplate for Node.js based backend development.',
     category: 'typescript - auth - nestJS - backend',
     repo: 'https://github.com/vierynugroho/nest-rest',
@@ -59,6 +132,8 @@ const allProjectsInfo = [
   {
     id: '6',
     title: 'Backend PPDB Online',
+    desId:
+      'API backend untuk sistem Penerimaan Peserta Didik Baru (PPDB) online. Dibangun dengan ExpressJS dengan fitur pendaftaran, seleksi, dan verifikasi data siswa.',
     des: 'Backend API for the online New Student Admissions (PPDB) system. Built with ExpressJS and provides registration, selection, and student data verification features.',
     category: 'javascript - expressJS - google drive api - api - backend',
     repo: 'https://github.com/vierynugroho/Be-ppdb_online_update',
@@ -67,6 +142,8 @@ const allProjectsInfo = [
   {
     id: '7',
     title: 'GIS - temporary housing location',
+    desId:
+      'Aplikasi GIS berbasis Leaflet untuk memetakan lokasi hunian sementara. Pengguna dapat melihat informasi lokasi, titik koordinat, dan fasilitas di sekitarnya.',
     des: 'Leaflet-based GIS application for mapping temporary housing locations. Allows users to view location information, coordinate points, and details of facilities around the area.',
     category: 'typescript - react - leaflet',
     repo: 'https://github.com/vierynugroho/geography-information-system-lanang-6B',
@@ -75,6 +152,8 @@ const allProjectsInfo = [
   {
     id: '8',
     title: 'Backend - internet service provider',
+    desId:
+      'API backend Sistem Pendukung Keputusan dengan metode AHP (Analytical Hierarchy Process) pada studi kasus penghitungan prioritas pekerjaan layanan jaringan internet.',
     des: 'Backend API - Decision Support System using the AHP (analytical hierarchy process) method in a case study of calculating job priorities in internet network services',
     category: 'decision support system - nodeJS - expressJS - postgreSQL - AHP',
     repo: 'https://github.com/vierynugroho/SPK-internet-service-provider',
@@ -83,6 +162,8 @@ const allProjectsInfo = [
   {
     id: '9',
     title: 'Edge Detection',
+    desId:
+      'Proyek pengolahan citra dengan Python untuk mendeteksi tepi objek pada gambar menggunakan algoritma seperti Canny, Sobel, atau Laplacian.',
     des: 'Image processing project using Python to detect object edges in images. Using algorithms like Canny, Sobel, or Laplacian for more accurate image analysis.',
     category: 'python - cnn - canny',
     repo: 'https://github.com/vierynugroho/edge-detection',
@@ -91,6 +172,8 @@ const allProjectsInfo = [
   {
     id: '10',
     title: 'Face Recognition',
+    desId:
+      'Sistem pengenalan wajah berbasis Python menggunakan OpenCV dan machine learning, untuk autentikasi, identifikasi individu, atau deteksi wajah real-time.',
     des: 'Python based facial recognition system using OpenCV and machine learning. Can be used for authentication, individual identification, or real-time face detection.',
     category: 'python',
     repo: 'https://github.com/vierynugroho/face_recognition',
@@ -99,6 +182,8 @@ const allProjectsInfo = [
   {
     id: '11',
     title: 'Backend - Stock Management',
+    desId:
+      'API backend manajemen inventaris dengan ExpressJS: CRUD produk, pengelolaan stok, serta pelacakan barang masuk dan keluar.',
     des: 'Backend API for inventory management using ExpressJS. Provides product CRUD features, inventory management, and tracking of incoming and outgoing goods.',
     category: 'javascript - nodeJS - express - postgreSQL - backend - api',
     repo: 'https://github.com/vierynugroho/restapi-stock-management',
@@ -107,6 +192,8 @@ const allProjectsInfo = [
   {
     id: '12',
     title: 'Teacher Performance Assessment',
+    desId:
+      'Aplikasi web penilaian kinerja guru berbasis analisis penilaian 360 derajat di IGRA Kota Blitar.',
     des: 'Web Application for Teacher Performance Assessment based on 360 degree analysis assessment at IGRA Blitar City',
     category: 'php - bootstrap - mySQL',
     repo: 'https://github.com/vierynugroho/PKG_IGRAKOTABLITAR',
@@ -115,6 +202,8 @@ const allProjectsInfo = [
   {
     id: '13',
     title: 'Personal Notes App',
+    desId:
+      'Website catatan pribadi berbasis single page application dengan ReactJS.',
     des: 'Personal notes website based on single page application with reactJS',
     category: 'javascript - react - SPA',
     repo: 'https://github.com/vierynugroho/SPA-ReactJS_personal-notes-app',
@@ -123,6 +212,7 @@ const allProjectsInfo = [
   {
     id: '14',
     title: 'Simple E-Commerce',
+    desId: 'Implementasi algoritma Brute Force.',
     des: 'Brute Force ALgorithm Implementation',
     category: 'javascript - html - css',
     repo: 'https://github.com/vierynugroho/E-Commerce-Brute-Force',
@@ -131,6 +221,8 @@ const allProjectsInfo = [
   {
     id: '15',
     title: 'e-perpus - Online Library',
+    desId:
+      'E-Perpus adalah website untuk memudahkan administrasi perpustakaan dalam mengelola data peminjam buku, mencegah race condition, dan lainnya.',
     des: 'E - Perpus is a website built with the aim of facilitating library administration in managing book borrower data, preventing race conditions, etc.',
     category: 'Laravel - PHP - mySQL - bootstrap',
     repo: 'https://github.com/vierynugroho/E-Perpus-UAS-Project',
@@ -139,6 +231,8 @@ const allProjectsInfo = [
   {
     id: '16',
     title: 'Certainty Factor for Data Validation',
+    desId:
+      'Validasi data pernikahan berbasis website menggunakan konsep certainty factor.',
     des: 'Validation of marriage data using the concept of certainty factor based on the website',
     category: 'PHP - Certainty Factor - AI',
     repo: 'https://github.com/vierynugroho/Validasi-Data-KUA_Certainty-Factor',
@@ -147,6 +241,8 @@ const allProjectsInfo = [
   {
     id: '17',
     title: 'Laravel Ecommerce',
+    desId:
+      'Website e-commerce dengan fitur lengkap seperti katalog produk, keranjang belanja, manajemen pesanan, dan autentikasi pengguna.',
     des: 'An e-commerce website that provides complete features such as product catalogs, shopping carts, order management, and user authentication.',
     category: 'laravel - php - vue - mysql - bootstrap - payment gateway',
     repo: 'https://github.com/vierynugroho/vstore-laravel',
@@ -155,6 +251,7 @@ const allProjectsInfo = [
   {
     id: '18',
     title: 'VArchiver - Simple File Manager',
+    desId: 'File manager sederhana berbasis shell.',
     des: 'simple shell based file manager',
     category: 'shell',
     repo: 'https://github.com/vierynugroho/UAS-praktikum_SistemOperasi',
@@ -163,6 +260,7 @@ const allProjectsInfo = [
   {
     id: '19',
     title: 'Office Tutorial',
+    desId: 'Website pelatihan dan tutorial Microsoft Office.',
     des: 'office tutorials: microsoft office training and tutorial website',
     category: 'php - mySQL - bootstrap - css',
     repo: 'https://github.com/vierynugroho/officetutorials/tree/main/officetutorial',
@@ -171,10 +269,11 @@ const allProjectsInfo = [
 ];
 
 const SearchAllProjects = () => {
+  const { t } = useLanguage();
   const [projectSearch, setProjectSearch] = useState<string>('');
 
-  const resultSearch: CardProjectProps[] = allProjectsInfo.filter((project) =>
-    project.category.includes(projectSearch.toLowerCase())
+  const resultSearch = allProjectsInfo.filter((project) =>
+    project.category.toLowerCase().includes(projectSearch.toLowerCase())
   );
 
   return (
@@ -202,18 +301,21 @@ const SearchAllProjects = () => {
             className="peer h-full w-full outline-none rounded text-sm text-white bg-black px-2 group-hover:border-gray-500 transition-all ease"
             type="text"
             id="search"
-            placeholder="Languages, frameworks, libraries, etc..."
+            placeholder={t(
+              'Languages, frameworks, libraries, etc...',
+              'Bahasa, framework, library, dll...'
+            )}
             onChange={(e) => setProjectSearch(e.target.value)}
           />
         </div>
       </AnimationContainer>
 
       <article className="w-full flex justify-center items-center content-center flex-wrap gap-6 mx-auto">
-        {resultSearch.map(({ id, title, des, category, repo, link }) => (
+        {resultSearch.map(({ id, title, des, desId, category, repo, link }) => (
           <CardProject
             key={id}
             title={title}
-            des={des}
+            des={t(des, desId)}
             category={category}
             repo={repo}
             link={link}

@@ -1,45 +1,36 @@
+'use client';
+
 import Link from 'next/link';
+import clsx from 'clsx';
+import { usePathname } from 'next/navigation';
+import { useLanguage } from '../i18n/LanguageContext';
+import { navItems } from './LinksNav';
 
-const LinksMenu = [
-  {
-    name: 'Home',
-    path: '/',
-    delay: '150ms'
-  },
-  {
-    name: 'About',
-    path: '/about',
-    delay: '175ms'
-  },
-  {
-    name: 'Projects',
-    path: '/projects',
-    delay: '200ms'
-  },
-  // {
-  //   name: 'Blog',
-  //   path: '/blog',
-  //   delay: '225ms'
-  // },
-]
+const LinksMenuNav = ({ onNavigate }: { onNavigate: () => void }) => {
+  const pathname = usePathname() as string;
+  const { t } = useLanguage();
 
-const LinksMenuNav = () => {
   return (
     <>
-      {
-        LinksMenu.map(({ name, path, delay }) => (
-          <li
-            key={name}
-            className='border-gray-700 text-gray-100 text-sm font-semibold'
-            style={{ transitionDelay: delay }}>
-            <Link href={path} className='pb-4'>
-              {name}
-            </Link>
-          </li>
-        ))
-      }
+      {navItems.map(({ path, en, id }) => (
+        <li key={path}>
+          <Link
+            href={path}
+            onClick={onNavigate}
+            className={clsx(
+              'block rounded-md px-3 py-2 text-sm font-semibold capitalize transition ease',
+              {
+                'bg-neutral-800 text-white': path === pathname,
+                'text-neutral-400 hover:text-white': path !== pathname
+              }
+            )}
+          >
+            {t(en, id)}
+          </Link>
+        </li>
+      ))}
     </>
-  )
-}
+  );
+};
 
 export default LinksMenuNav;
