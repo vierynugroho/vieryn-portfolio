@@ -7,7 +7,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 const Hero = () => {
   const { t } = useLanguage();
-  const roles = ['Backend', 'Fullstack', 'JavaScript'];
+  const roles = ['Backend', 'Fullstack', 'JavaScript', 'TypeScript', 'Go'];
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ const Hero = () => {
         </h1>
 
         <h2 className="flex items-center gap-2 mx-auto mb-8 text-gray-200 text-1xl lg:text-1xl lg:mx-0 lg:justify-start">
-          <span className="relative min-w-[80px] h-[24px] inline-block text-left">
+          <span className="relative min-w-[96px] h-[24px] inline-block text-left">
             <AnimatePresence mode="wait">
               <motion.span
                 key={roles[index]}
