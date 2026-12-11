@@ -7,6 +7,16 @@ import AnimationContainer from '../utils/AnimationContainer';
 
 const allProjectsInfo = [
   {
+    id: '107',
+    title: 'vdraw - Online Whiteboard & PDF Annotator',
+    des: 'Free hand-drawn style whiteboard with workspaces and multiple pages: open PDFs, highlight and annotate them, then save back to PDF with the original text intact. Search across all pages, stylus mode, installable and works offline, with all data kept in the browser.',
+    desId:
+      'Whiteboard online gratis bergaya gambar tangan dengan workspace dan banyak page: buka PDF, highlight dan coret, lalu simpan kembali ke PDF dengan teks asli tetap utuh. Pencarian di semua page, mode stylus, bisa di-install dan dipakai offline, semua data tersimpan di browser.',
+    category: 'typescript - NextJS - PWA - IndexedDB - PDF - whiteboard',
+    repo: 'https://github.com/vierynugroho/vdraw',
+    link: 'https://vdraw-jet.vercel.app'
+  },
+  {
     id: '106',
     title: 'Motorcycle Rental Platform',
     des: 'Motorcycle rental platform with a customer website, admin dashboard, and backend API: bookings and extensions, motorbike units across multiple garages, renter document verification, payments, discounts, and notifications.',

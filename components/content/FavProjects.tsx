@@ -125,6 +125,12 @@ const Card = ({ background, title, category, repo, link }: CardProps) => {
 
 const favProjects = [
   {
+    title: 'vdraw - Online Whiteboard',
+    category: 'typescript - NextJS - PWA - IndexedDB - PDF - whiteboard',
+    repo: 'https://github.com/vierynugroho/vdraw',
+    link: 'https://vdraw-jet.vercel.app'
+  },
+  {
     title: 'Motorcycle Rental Platform',
     category: 'typescript - expressJS - NextJS - prisma - bullMQ - rental',
     repo: '',
