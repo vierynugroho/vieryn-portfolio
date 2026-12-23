@@ -57,6 +57,8 @@ body::after {
       transparent 70%
     );
   animation: ambient-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
+  contain: strict;
 }
 
 @keyframes ambient-drift {
