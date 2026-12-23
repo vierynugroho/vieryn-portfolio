@@ -1,3 +1,21 @@
+export const qaSkills = [
+  'Manual Testing',
+  'Blackbox Testing',
+  'All-Pair Testing',
+  'Test Case Design',
+  'UAT / Beta Testing',
+  'System Usability Scale (SUS)',
+  'Postman',
+  'Apidog',
+  'Jira',
+  'ClickUp'
+];
+
+export const qaLearning = [
+  { en: 'Manual testing', id: 'Testing manual' },
+  { en: 'Test automation', id: 'Otomasi pengujian' }
+];
+
 export const skills = [
   {
     title: 'Languages',
@@ -103,6 +121,18 @@ export const skills = [
     techs: ['AWS', 'GCP', 'GitHub Actions', 'PM2', 'SSH', 'Jest', 'Vitest']
   },
   {
+    title: 'Quality assurance',
+    titleId: 'Quality assurance',
+    techs: [
+      'Manual Testing',
+      'Blackbox Testing',
+      'All-Pair Testing',
+      'Test Case Design',
+      'UAT / Beta Testing',
+      'System Usability Scale (SUS)'
+    ]
+  },
+  {
     title: 'AI-assisted development (supporting tools)',
     titleId: 'Pemanfaatan AI sebagai tools pendukung',
     techs: [
@@ -123,6 +153,6 @@ export const skills = [
   {
     title: 'Currently or interest in learning...',
     titleId: 'Sedang atau ingin dipelajari...',
-    techs: ['Rust']
+    techs: ['Go', 'Security', 'Manual testing', 'Test automation']
   }
 ];

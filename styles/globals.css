@@ -7,6 +7,76 @@ body {
   scroll-behavior: smooth;
 }
 
+/* Latar ambient: pola titik + cahaya gradien yang bergerak pelan */
+html {
+  background-color: #080809 !important;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.09) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 30%,
+    #000 30%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 30%,
+    #000 30%,
+    transparent 100%
+  );
+}
+
+body::after {
+  inset: -20%;
+  background-image: radial-gradient(
+      40% 35% at 20% 15%,
+      rgba(99, 102, 241, 0.3),
+      transparent 70%
+    ),
+    radial-gradient(
+      35% 30% at 85% 40%,
+      rgba(16, 185, 129, 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 35% at 35% 90%,
+      rgba(139, 92, 246, 0.17),
+      transparent 70%
+    );
+  animation: ambient-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-3%, -1%, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+}
+
 /* width */
 ::-webkit-scrollbar {
   width: 3px;

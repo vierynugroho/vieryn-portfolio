@@ -3,9 +3,58 @@
 import { useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import CardProject from './CardProject';
+import { CardProjectProps } from '@/types';
 import AnimationContainer from '../utils/AnimationContainer';
 
-const allProjectsInfo = [
+const allProjectsInfo: (CardProjectProps & { desId: string })[] = [
+  {
+    id: '104',
+    title: 'SaaS Stock Management',
+    featured: true,
+    des: "Subscription-based SaaS for multi-brand store operations, built at Janji Ngoding: orders, quick POS, multi-warehouse stock with history, supplier purchases, profit reports, and restock suggestions. Access is resolved from the role in the active brand and the brand's plan, across 110 API endpoints in a single Next.js app.",
+    desId:
+      'SaaS berlangganan untuk operasional toko multi-brand, dibangun di Janji Ngoding: pesanan, kasir cepat, stok multi gudang beserta riwayatnya, pembelian ke supplier, laporan laba, dan saran restok. Hak akses dihitung dari role di brand aktif dan paket langganan brand, pada 110 endpoint API dalam satu aplikasi Next.js.',
+    category:
+      'typescript - NextJS - postgreSQL - prisma - multi tenant - SaaS - janji ngoding',
+    repo: '',
+    link: '',
+    image: '/projects/stock-management.jpg'
+  },
+  {
+    id: '110',
+    title: 'UNO No Mercy - Multiplayer Card Game',
+    des: 'Real-time multiplayer card game for 2 to 10 players built at Janji Ngoding: create or join rooms with a code, play against bots, and use No Mercy rules. Game logic runs on the server, and each player only receives their own hand.',
+    desId:
+      'Game kartu multiplayer real-time untuk 2 sampai 10 pemain yang dibangun di Janji Ngoding: buat atau gabung room dengan kode, lawan bot, dan aturan No Mercy. Logika permainan berjalan di server, dan tiap pemain hanya menerima kartunya sendiri.',
+    category:
+      'typescript - NextJS - socket.io - zustand - vitest - game - janji ngoding',
+    repo: 'https://github.com/vierynugroho/uno',
+    link: 'https://uno-pi-hazel.vercel.app',
+    image: '/projects/uno.jpg'
+  },
+  {
+    id: '109',
+    title: 'Ruang CPNS - Exam Study App',
+    des: 'Study app for the Indonesian civil service exam (CPNS) built at Janji Ngoding: SKD and SKB material with practice questions and explanations, plus study link shelves protected by an access key. Keys are stored hashed, with HttpOnly sessions and rate limiting.',
+    desId:
+      'Aplikasi belajar persiapan CPNS yang dibangun di Janji Ngoding: materi SKD dan SKB beserta soal dan pembahasan, serta rak link belajar yang dilindungi key akses. Key disimpan dalam bentuk hash, dengan sesi HttpOnly dan rate limit.',
+    category: 'typescript - NextJS - mongoDB - PDF - education - janji ngoding',
+    repo: '',
+    link: 'https://ruang-cpns-xi.vercel.app',
+    image: '/projects/ruang-cpns.jpg'
+  },
+  {
+    id: '108',
+    title: 'Company Profile - Sanggar Seni Budaya Telabang Samarinda',
+    des: 'Company profile website for a traditional Kalimantan dance studio active since 1990, built at Janji Ngoding: about, organization structure, works gallery, achievements, practice schedule, and FAQ, optimized for SEO.',
+    desId:
+      'Website company profile untuk sanggar tari tradisional Kalimantan yang aktif sejak 1990, dibangun di Janji Ngoding: tentang sanggar, struktur organisasi, galeri karya, prestasi, jadwal latihan, dan FAQ, dioptimalkan untuk SEO.',
+    category:
+      'typescript - NextJS - tailwind - material tailwind - SEO - janji ngoding',
+    repo: '',
+    link: '',
+    image: '/projects/sanggar-telabang.jpg'
+  },
   {
     id: '107',
     title: 'vdraw - Online Whiteboard & PDF Annotator',
@@ -14,7 +63,8 @@ const allProjectsInfo = [
       'Whiteboard online gratis bergaya gambar tangan dengan workspace dan banyak page: buka PDF, highlight dan coret, lalu simpan kembali ke PDF dengan teks asli tetap utuh. Pencarian di semua page, mode stylus, bisa di-install dan dipakai offline, semua data tersimpan di browser.',
     category: 'typescript - NextJS - PWA - IndexedDB - PDF - whiteboard',
     repo: 'https://github.com/vierynugroho/vdraw',
-    link: 'https://vdraw-jet.vercel.app'
+    link: 'https://vdraw-jet.vercel.app',
+    image: '/projects/vdraw.jpg'
   },
   {
     id: '106',
@@ -33,17 +83,7 @@ const allProjectsInfo = [
     desId:
       'Aplikasi web katering dengan frontend Next.js dan API Express: pengelolaan menu dan kategori, pesanan dengan kuota harian per tanggal, pengiriman, notifikasi WhatsApp, invoice PDF, dan ekspor laporan.',
     category:
-      'javascript - expressJS - NextJS - prisma - postgreSQL - catering',
-    repo: '',
-    link: ''
-  },
-  {
-    id: '104',
-    title: 'SaaS Stock Management',
-    des: 'Multi-brand SaaS for daily sales operations: products and stock, customers, orders, expenses, and reports, with Excel import and export, role-based access per brand, and subscription tiers.',
-    desId:
-      'SaaS multi-brand untuk operasional penjualan harian: produk dan stok, pelanggan, pesanan, pengeluaran, dan laporan, dengan impor dan ekspor Excel, hak akses berbasis peran per brand, serta paket langganan (tier).',
-    category: 'typescript - NextJS - postgreSQL - prisma - multi tenant - SaaS',
+      'javascript - expressJS - NextJS - prisma - postgreSQL - catering - janji ngoding',
     repo: '',
     link: ''
   },
@@ -85,7 +125,8 @@ const allProjectsInfo = [
     des: "E-Rapor Kurikulum Merdeka is a web-based e-rapor system built with Next.js to support the assessment process of early childhood education (PAUD) students under the Kurikulum Merdeka framework. This application enables teachers to record, manage, and evaluate children's development efficiently.",
     category: 'typescript - NextJS - backend - api - frontend - postgreSQL',
     repo: 'https://github.com/vierynugroho/e-Rapor-Kurikulum-Merdeka',
-    link: 'https://e-rapor-kurikulum-merdeka.vercel.app/'
+    link: 'https://e-rapor-kurikulum-merdeka.vercel.app/',
+    image: '/projects/e-rapor.jpg'
   },
   {
     id: '1',
@@ -127,7 +168,8 @@ const allProjectsInfo = [
     des: 'A collection of interactive web-based puzzle games. Offering a variety of logic and strategy challenges with engaging gameplay.',
     category: 'javascript - html - css',
     repo: 'https://github.com/vierynugroho/multimedia-puzzle-games',
-    link: 'https://sigma-puzzle.vercel.app/'
+    link: 'https://sigma-puzzle.vercel.app/',
+    image: '/projects/puzzle.jpg'
   },
   {
     id: '5',
@@ -157,7 +199,8 @@ const allProjectsInfo = [
     des: 'Leaflet-based GIS application for mapping temporary housing locations. Allows users to view location information, coordinate points, and details of facilities around the area.',
     category: 'typescript - react - leaflet',
     repo: 'https://github.com/vierynugroho/geography-information-system-lanang-6B',
-    link: 'https://geography-information-system-lanang-6-b.vercel.app/'
+    link: 'https://geography-information-system-lanang-6-b.vercel.app/',
+    image: '/projects/gis.jpg'
   },
   {
     id: '8',
@@ -321,16 +364,30 @@ const SearchAllProjects = () => {
       </AnimationContainer>
 
       <article className="w-full flex justify-center items-center content-center flex-wrap gap-6 mx-auto">
-        {resultSearch.map(({ id, title, des, desId, category, repo, link }) => (
-          <CardProject
-            key={id}
-            title={title}
-            des={t(des, desId)}
-            category={category}
-            repo={repo}
-            link={link}
-          />
-        ))}
+        {resultSearch.map(
+          ({
+            id,
+            title,
+            des,
+            desId,
+            category,
+            repo,
+            link,
+            image,
+            featured
+          }) => (
+            <CardProject
+              key={id}
+              title={title}
+              des={t(des, desId)}
+              category={category}
+              repo={repo}
+              link={link}
+              image={image}
+              featured={featured}
+            />
+          )
+        )}
       </article>
     </>
   );

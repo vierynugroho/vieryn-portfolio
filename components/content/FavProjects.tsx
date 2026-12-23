@@ -19,11 +19,12 @@ const useStyles = createStyles((theme: any) => ({
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-between',
-    alignItems: 'flex-center',
     padding: '10px',
     textAlign: 'left',
     border: '1px solid #1f2937',
-    backgroundColor: '#0b0b0d'
+    backgroundColor: '#0b0b0d',
+    backgroundSize: 'cover',
+    backgroundPosition: 'center top'
   },
 
   title: {
@@ -49,15 +50,27 @@ const cardBackgrounds = [
   'linear-gradient(135deg, #581c87 0%, #0b0b0d 70%)'
 ];
 
+// Lapisan gelap di bawah supaya judul tetap terbaca di atas screenshot
+const withImage = (image: string) =>
+  `linear-gradient(180deg, rgba(8,8,9,0.1) 0%, rgba(8,8,9,0.55) 45%, rgba(8,8,9,0.95) 100%), url(${image})`;
+
 interface CardProps {
   background: string;
+  image?: string;
   title: string;
   category: string;
   repo: string;
   link: string;
 }
 
-const Card = ({ background, title, category, repo, link }: CardProps) => {
+const Card = ({
+  background,
+  image,
+  title,
+  category,
+  repo,
+  link
+}: CardProps) => {
   const { classes } = useStyles();
 
   return (
@@ -65,19 +78,10 @@ const Card = ({ background, title, category, repo, link }: CardProps) => {
       shadow="md"
       radius="md"
       p={20}
-      style={{ backgroundImage: background }}
+      style={{ backgroundImage: image ? withImage(image) : background }}
       className={classes.card}
     >
-      <div>
-        <Text className={classes.category} size="xs">
-          {category}
-        </Text>
-        <Title order={3} className={classes.title}>
-          {title}
-        </Title>
-      </div>
-
-      <div className="flex items-center justify-end gap-3">
+      <div className="flex items-center justify-end gap-3 min-h-[40px]">
         {repo && (
           <ExternalLink
             href={repo}
@@ -119,16 +123,60 @@ const Card = ({ background, title, category, repo, link }: CardProps) => {
           </ExternalLink>
         )}
       </div>
+      <div>
+        <Text className={classes.category} size="xs">
+          {category}
+        </Text>
+        <Title order={3} className={classes.title}>
+          {title}
+        </Title>
+      </div>
     </Paper>
   );
 };
 
 const favProjects = [
   {
+    title: 'SaaS Stock Management',
+    category: 'Janji Ngoding - NextJS - postgreSQL - multi tenant - SaaS',
+    repo: '',
+    link: '',
+    image: '/projects/stock-management.jpg'
+  },
+  {
     title: 'vdraw - Online Whiteboard',
     category: 'typescript - NextJS - PWA - IndexedDB - PDF - whiteboard',
     repo: 'https://github.com/vierynugroho/vdraw',
-    link: 'https://vdraw-jet.vercel.app'
+    link: 'https://vdraw-jet.vercel.app',
+    image: '/projects/vdraw.jpg'
+  },
+  {
+    title: 'UNO No Mercy - Multiplayer Game',
+    category: 'Janji Ngoding - NextJS - socket.io - real-time - game',
+    repo: 'https://github.com/vierynugroho/uno',
+    link: 'https://uno-pi-hazel.vercel.app',
+    image: '/projects/uno.jpg'
+  },
+  {
+    title: 'Ruang CPNS - Exam Study App',
+    category: 'Janji Ngoding - NextJS - mongoDB - education',
+    repo: '',
+    link: 'https://ruang-cpns-xi.vercel.app',
+    image: '/projects/ruang-cpns.jpg'
+  },
+  {
+    title: 'Sanggar Seni Budaya Telabang',
+    category: 'Janji Ngoding - NextJS - tailwind - company profile - SEO',
+    repo: '',
+    link: '',
+    image: '/projects/sanggar-telabang.jpg'
+  },
+  {
+    title: 'E-Rapor Kurikulum Merdeka',
+    category: 'typescript - NextJS - postgreSQL - prisma - thesis',
+    repo: 'https://github.com/vierynugroho/e-Rapor-Kurikulum-Merdeka',
+    link: 'https://e-rapor-kurikulum-merdeka.vercel.app/',
+    image: '/projects/e-rapor.jpg'
   },
   {
     title: 'Motorcycle Rental Platform',
@@ -138,35 +186,15 @@ const favProjects = [
   },
   {
     title: 'Catering Ordering System',
-    category:
-      'javascript - expressJS - NextJS - prisma - postgreSQL - catering',
-    repo: '',
-    link: ''
-  },
-  {
-    title: 'SaaS Stock Management',
-    category: 'typescript - NextJS - postgreSQL - multi tenant',
+    category: 'Janji Ngoding - expressJS - NextJS - prisma - postgreSQL',
     repo: '',
     link: ''
   },
   {
     title: 'SaaS School Scheduling',
-    category: 'typescript - NextJS - mongoDB - multi tenant',
+    category: 'typescript - NextJS - mongoDB - multi tenant - SaaS',
     repo: '',
     link: ''
-  },
-  {
-    title: 'E-Rapor Kurikulum Merdeka',
-    category: 'typescript - NextJS - backend - api - frontend - postgreSQL',
-    repo: 'https://github.com/vierynugroho/e-Rapor-Kurikulum-Merdeka',
-    link: 'https://e-rapor-kurikulum-merdeka.vercel.app/'
-  },
-  {
-    title: 'Backend - Flight Ticketing',
-    category:
-      'javascript - expressJS - backend - api - expressJS - payment gateway - postgreSQL',
-    repo: 'https://github.com/vierynugroho/airfly-backend',
-    link: 'https://github.com/vierynugroho/airfly-backend'
   },
   {
     title: 'Classic Cryptography',
@@ -174,12 +202,6 @@ const favProjects = [
       'javascript - npm - package - caesar cipher - exhaustive key search',
     repo: 'https://github.com/vierynugroho/classic-criptography',
     link: 'https://www.npmjs.com/package/classic-cryptography'
-  },
-  {
-    title: 'Backend - internet service provider',
-    category: 'decision support system - nodeJS - expressJS - postgreSQL - AHP',
-    repo: 'https://github.com/vierynugroho/SPK-internet-service-provider',
-    link: 'https://team-a-spk-internet-service-provider.vercel.app'
   }
 ];
 

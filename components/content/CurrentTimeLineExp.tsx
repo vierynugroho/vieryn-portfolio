@@ -90,7 +90,10 @@ const CurrentTimeLineExp = () => {
       {/* Janji Ngoding */}
       <TimelineEvent active>
         <TimelineEvent.Header
-          title={t('Fullstack Developer (CEO)', 'Fullstack Developer (CEO)')}
+          title={t(
+            'Founder & Fullstack Developer',
+            'Founder & Fullstack Developer'
+          )}
           date={t('April 2025 - now', 'April 2025 - sekarang')}
         ></TimelineEvent.Header>
 
@@ -102,7 +105,7 @@ const CurrentTimeLineExp = () => {
         <TimelineEvent.Description>
           {t(
             <>
-              As the CEO and a full-stack developer at Janji Ngoding, I am
+              As the founder and a full-stack developer at Janji Ngoding, I am
               responsible for overseeing the development and strategic direction
               of the company. I lead a team of developers in creating innovative
               web applications, ensuring that our products meet high standards
@@ -119,7 +122,7 @@ const CurrentTimeLineExp = () => {
               databases. I am dedicated to delivering high-quality software
               solutions that meet the needs of our clients and users.
             </>,
-            'Sebagai CEO sekaligus full-stack developer di Janji Ngoding, saya bertanggung jawab mengawasi pengembangan dan arah strategis perusahaan. Saya memimpin tim developer membangun aplikasi web inovatif dan memastikan produk memenuhi standar kualitas serta performa yang tinggi. Peran saya mencakup coding dan kepemimpinan teknis, pengembangan bisnis, hubungan klien, hingga manajemen perusahaan. Sebagai full-stack developer, saya menguasai teknologi frontend dan backend, termasuk PERN stack (PostgreSQL, Express.js, React, Node.js), Next.js, serta framework dan database lainnya. Saya berkomitmen menghadirkan solusi software berkualitas yang memenuhi kebutuhan klien dan pengguna.'
+            'Sebagai founder sekaligus full-stack developer di Janji Ngoding, saya bertanggung jawab mengawasi pengembangan dan arah strategis perusahaan. Saya memimpin tim developer membangun aplikasi web inovatif dan memastikan produk memenuhi standar kualitas serta performa yang tinggi. Peran saya mencakup coding dan kepemimpinan teknis, pengembangan bisnis, hubungan klien, hingga manajemen perusahaan. Sebagai full-stack developer, saya menguasai teknologi frontend dan backend, termasuk PERN stack (PostgreSQL, Express.js, React, Node.js), Next.js, serta framework dan database lainnya. Saya berkomitmen menghadirkan solusi software berkualitas yang memenuhi kebutuhan klien dan pengguna.'
           )}
         </TimelineEvent.Description>
       </TimelineEvent>
@@ -150,9 +153,10 @@ const CurrentTimeLineExp = () => {
               OAuth, or other techniques. Optimized backend performance and
               managed caching using Redis or similar technologies. Performed
               debugging, logging, and system monitoring to ensure application
-              stability.
+              stability. Also informally took on the QA role for one client
+              project.
             </>,
-            'Merancang dan mengembangkan RESTful API dengan Node.js (Express.js, NestJS, atau framework lain). Mengintegrasikan layanan pihak ketiga seperti sistem pembayaran, autentikasi, dan cloud storage. Mengelola database SQL (PostgreSQL, MySQL) maupun NoSQL (MongoDB, Firebase). Menerapkan arsitektur microservices dan sistem event-driven untuk skalabilitas. Menggunakan Docker untuk containerization dan melakukan deployment di AWS, GCP, atau server cloud lain. Memperkuat keamanan API dengan JWT, OAuth, dan teknik autentikasi lain. Mengoptimalkan performa backend dan caching dengan Redis atau teknologi sejenis. Melakukan debugging, logging, dan monitoring sistem untuk menjaga stabilitas aplikasi.'
+            'Merancang dan mengembangkan RESTful API dengan Node.js (Express.js, NestJS, atau framework lain). Mengintegrasikan layanan pihak ketiga seperti sistem pembayaran, autentikasi, dan cloud storage. Mengelola database SQL (PostgreSQL, MySQL) maupun NoSQL (MongoDB, Firebase). Menerapkan arsitektur microservices dan sistem event-driven untuk skalabilitas. Menggunakan Docker untuk containerization dan melakukan deployment di AWS, GCP, atau server cloud lain. Memperkuat keamanan API dengan JWT, OAuth, dan teknik autentikasi lain. Mengoptimalkan performa backend dan caching dengan Redis atau teknologi sejenis. Melakukan debugging, logging, dan monitoring sistem untuk menjaga stabilitas aplikasi. Juga ikut menjalankan peran QA secara tidak langsung di satu proyek klien.'
           )}
         </TimelineEvent.Description>
       </TimelineEvent>

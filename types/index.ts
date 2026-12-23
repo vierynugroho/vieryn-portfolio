@@ -36,4 +36,6 @@ export interface CardProjectProps {
   category: string; // FIX THIS
   repo: string;
   link: string;
+  image?: string;
+  featured?: boolean;
 }

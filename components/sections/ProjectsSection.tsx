@@ -19,31 +19,28 @@ const ProjectsSection = () => {
           <p className="w-full text-base text-gray-400">
             {t(
               <>
-                These are most of the projects I've done since I started
-                programming, some of them are personal projects, freelance,
-                work, practice or for other situation. If you want to see
-                absolutely all my projects go to my{' '}
+                Client work, company projects, and products of my own. Search by
+                technology below, or see everything on{' '}
                 <a
                   href={myGithub}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-all hover:text-white hover:underline ease"
+                  className="text-white transition-all hover:underline ease"
                 >
-                  github.com/vierynugroho
+                  GitHub
                 </a>
                 .
               </>,
               <>
-                Ini sebagian besar proyek yang saya kerjakan sejak mulai belajar
-                pemrograman, baik proyek pribadi, freelance, pekerjaan, latihan,
-                maupun lainnya. Untuk melihat seluruh proyek saya, kunjungi{' '}
+                Proyek klien, perusahaan, dan produk sendiri. Cari berdasarkan
+                teknologi di bawah, atau lihat semuanya di{' '}
                 <a
                   href={myGithub}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-all hover:text-white hover:underline ease"
+                  className="text-white transition-all hover:underline ease"
                 >
-                  github.com/vierynugroho
+                  GitHub
                 </a>
                 .
               </>
