@@ -14,8 +14,8 @@ const PathPicker = () => {
       no: '01',
       title: 'Fullstack Web Developer',
       des: t(
-        'SaaS products, APIs, and client apps, backend focused.',
-        'Produk SaaS, API, dan aplikasi klien, dengan fokus backend.'
+        'SaaS products, APIs, and client apps, specializing in backend.',
+        'Produk SaaS, API, dan aplikasi klien, dengan spesialisasi backend.'
       ),
       stats: [
         { value: '20+', label: t('projects', 'proyek') },

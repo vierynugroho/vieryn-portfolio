@@ -63,8 +63,8 @@ const Hero = () => {
 
         <h2 className="mx-auto mb-3 text-lg font-semibold text-center text-gray-200 lg:mx-0 lg:text-start">
           {t(
-            'Fullstack Web Developer, backend focused',
-            'Fullstack Web Developer, fokus backend'
+            'Fullstack Web Developer, Backend Specialist',
+            'Fullstack Web Developer, Spesialis Backend'
           )}
         </h2>
 

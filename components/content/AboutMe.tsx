@@ -18,8 +18,8 @@ const AboutMe = ({
     {
       label: t('Current role', 'Peran saat ini'),
       value: t(
-        'Fullstack Web Developer, backend focused',
-        'Fullstack Web Developer, fokus backend'
+        'Fullstack Web Developer, Backend Specialist',
+        'Fullstack Web Developer, Spesialis Backend'
       )
     },
     {
@@ -90,8 +90,8 @@ const AboutMe = ({
 
       <p className="text-base text-gray-300">
         {t(
-          `Fullstack web developer with a backend focus and ${years}+ years of experience. I design APIs and data models, build the interfaces on top of them with Next.js, and take features all the way to production.`,
-          `Fullstack web developer dengan fokus backend dan pengalaman ${years}+ tahun. Saya merancang API dan struktur data, membangun antarmukanya dengan Next.js, lalu membawa fitur hingga ke production.`
+          `Fullstack web developer specializing in backend, with ${years}+ years of experience. I design APIs and data models, build the interfaces on top of them with Next.js, and take features all the way to production.`,
+          `Fullstack web developer spesialis backend dengan pengalaman ${years}+ tahun. Saya merancang API dan struktur data, membangun antarmukanya dengan Next.js, lalu membawa fitur hingga ke production.`
         )}
       </p>
 
