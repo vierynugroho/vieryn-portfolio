@@ -21,6 +21,17 @@ const allProjectsInfo: (CardProjectProps & { desId: string })[] = [
     image: '/projects/stock-management.jpg'
   },
   {
+    id: '111',
+    title: 'CV Generator - Photo & ATS Templates',
+    des: 'Browser-based CV builder with live A4 preview and two templates, one with a photo and one ATS-friendly. Upload an existing CV (PDF, DOCX, or a scan read with OCR) to fill the form automatically, create an Indonesian or English version, then save as PDF. All CV data is processed and kept in the browser.',
+    desId:
+      'Pembuat CV di browser dengan pratinjau A4 langsung dan dua template, yaitu dengan foto dan ramah ATS. Unggah CV lama (PDF, DOCX, atau hasil scan yang dibaca dengan OCR) untuk mengisi form otomatis, buat versi Indonesia atau Inggris, lalu simpan sebagai PDF. Semua data CV diproses dan disimpan di browser.',
+    category: 'javascript - HTML - CSS - PDF.js - tesseract.js - OCR - PDF',
+    repo: 'https://github.com/vierynugroho/cv-generator',
+    link: 'https://cv-generator-one-roan.vercel.app',
+    image: '/projects/cv-generator.jpg'
+  },
+  {
     id: '110',
     title: 'UNO No Mercy - Multiplayer Card Game',
     des: 'Real-time multiplayer card game for 2 to 10 players built at Janji Ngoding: create or join rooms with a code, play against bots, and use No Mercy rules. Game logic runs on the server, and each player only receives their own hand.',

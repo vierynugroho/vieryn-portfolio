@@ -151,6 +151,13 @@ const favProjects = [
     image: '/projects/vdraw.jpg'
   },
   {
+    title: 'CV Generator',
+    category: 'javascript - PDF.js - tesseract.js - OCR - ATS',
+    repo: 'https://github.com/vierynugroho/cv-generator',
+    link: 'https://cv-generator-one-roan.vercel.app',
+    image: '/projects/cv-generator.jpg'
+  },
+  {
     title: 'UNO No Mercy - Multiplayer Game',
     category: 'Janji Ngoding - NextJS - socket.io - real-time - game',
     repo: 'https://github.com/vierynugroho/uno',
