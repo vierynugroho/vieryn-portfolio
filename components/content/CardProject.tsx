@@ -50,7 +50,6 @@ const CardProject = ({ project }: { project: Project }) => {
   const des = t(project.des, project.desId);
   const tags = category.split(' - ');
   const demo = link && link !== repo ? link : '';
-  const isLong = des.length > 70;
 
   const origin = tags.includes('janji ngoding')
     ? 'Janji Ngoding'
@@ -60,7 +59,7 @@ const CardProject = ({ project }: { project: Project }) => {
 
   return (
     <article
-      className={`box-border flex flex-col w-full h-full min-w-0 overflow-hidden rounded-xl border bg-[#0c0c0e] transition duration-200 ease motion-safe:hover:-translate-y-1 ${
+      className={`box-border flex flex-col w-full min-w-0 overflow-hidden rounded-xl border bg-[#0c0c0e] transition duration-200 ease motion-safe:hover:-translate-y-1 ${
         featured
           ? 'border-indigo-500/60 hover:border-indigo-400'
           : 'border-white/10 hover:border-white/30'
@@ -78,7 +77,7 @@ const CardProject = ({ project }: { project: Project }) => {
         </div>
       )}
 
-      <div className="flex flex-col flex-1 gap-2.5 p-3.5 text-start">
+      <div className="flex flex-col flex-1 gap-2 p-3.5 text-start">
         <div>
           {(featured || origin) && (
             <p className="mb-1 text-xs font-medium text-indigo-300">
@@ -92,51 +91,44 @@ const CardProject = ({ project }: { project: Project }) => {
           </h3>
         </div>
 
-        <div>
-          <p
-            className={`text-[13px] leading-5 text-gray-400 ${
-              isLong && !expanded ? 'line-clamp-2' : ''
-            }`}
+        <p
+          className={`text-[13px] leading-5 text-gray-400 ${
+            expanded ? '' : 'line-clamp-2'
+          }`}
+        >
+          {des}
+        </p>
+
+        {expanded && (
+          <TechTags
+            techs={tags.filter((tag) => !hiddenTags.has(tag.toLowerCase()))}
+          />
+        )}
+
+        <div className="flex flex-wrap items-center gap-x-4 mt-auto">
+          <button
+            type="button"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((value) => !value)}
+            className={linkClass}
           >
-            {des}
-          </p>
-          {isLong && (
-            <button
-              type="button"
-              aria-expanded={expanded}
-              onClick={() => setExpanded((value) => !value)}
-              className="py-1 text-xs font-medium text-gray-300 underline-offset-4 hover:underline"
-            >
-              {expanded
-                ? t('Show less', 'Tutup')
-                : t('Read more', 'Selengkapnya')}
-            </button>
+            {expanded
+              ? t('Show less', 'Tutup')
+              : t('Show more', 'Selengkapnya')}
+          </button>
+          {demo && (
+            <ExternalLink href={demo} customClassName={linkClass}>
+              <LinkIcon path={webPath} />
+              {demo.includes('npmjs.com') ? 'npm' : 'Demo'}
+            </ExternalLink>
+          )}
+          {repo && (
+            <ExternalLink href={repo} customClassName={linkClass}>
+              <LinkIcon path={githubPath} />
+              {t('Code', 'Kode')}
+            </ExternalLink>
           )}
         </div>
-
-        <TechTags
-          techs={tags.filter((tag) => !hiddenTags.has(tag.toLowerCase()))}
-          max={4}
-        />
-
-        {(demo || repo) && (
-          <div className="flex flex-wrap gap-x-4 pt-1 mt-auto">
-            {demo && (
-              <ExternalLink href={demo} customClassName={linkClass}>
-                <LinkIcon path={webPath} />
-                {demo.includes('npmjs.com')
-                  ? t('npm package', 'Paket npm')
-                  : t('Live demo', 'Lihat demo')}
-              </ExternalLink>
-            )}
-            {repo && (
-              <ExternalLink href={repo} customClassName={linkClass}>
-                <LinkIcon path={githubPath} />
-                {t('Source code', 'Kode sumber')}
-              </ExternalLink>
-            )}
-          </div>
-        )}
       </div>
     </article>
   );

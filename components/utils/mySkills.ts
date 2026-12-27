@@ -16,19 +16,29 @@ export const qaLearning = [
   { en: 'Test automation', id: 'Otomasi pengujian' }
 ];
 
+// main = stack andalan, selalu ditaruh paling depan di kelompoknya
+export type SkillLabel = 'main' | 'basic' | 'intermediate' | 'advanced';
+
+interface Skill {
+  name: string;
+  icon: string;
+  color: string;
+  label?: SkillLabel;
+}
+
 // icon = id simbol di public/skills.svg (sumber: simple-icons)
-export const skills = [
+export const skills: { title: string; titleId: string; techs: Skill[] }[] = [
   {
     title: 'Backend',
     titleId: 'Backend',
     techs: [
-      { name: 'Node.js', icon: 'nodedotjs', color: '#5FA04E' },
+      { name: 'Node.js', icon: 'nodedotjs', color: '#5FA04E', label: 'main' },
+      { name: 'Express', icon: 'express', color: '#FFFFFF', label: 'main' },
+      { name: 'Prisma', icon: 'prisma', color: '#FFFFFF', label: 'main' },
       { name: 'NestJS', icon: 'nestjs', color: '#E0234E' },
-      { name: 'Express', icon: 'express', color: '#FFFFFF' },
       { name: 'Laravel', icon: 'laravel', color: '#FF2D20' },
       { name: 'Echo', icon: 'go', color: '#00ADD8' },
       { name: 'Axum', icon: 'rust', color: '#DEA584' },
-      { name: 'Prisma', icon: 'prisma', color: '#FFFFFF' },
       { name: 'TypeORM', icon: 'typeorm', color: '#FE4B45' },
       { name: 'Sequelize', icon: 'sequelize', color: '#52B0E7' },
       { name: 'RabbitMQ', icon: 'rabbitmq', color: '#FF6600' },
@@ -39,13 +49,48 @@ export const skills = [
     title: 'Languages',
     titleId: 'Bahasa pemrograman',
     techs: [
-      { name: 'TypeScript', icon: 'typescript', color: '#3178C6' },
-      { name: 'JavaScript', icon: 'javascript', color: '#F7DF1E' },
-      { name: 'Go', icon: 'go', color: '#00ADD8' },
-      { name: 'Rust', icon: 'rust', color: '#DEA584' },
-      { name: 'PHP', icon: 'php', color: '#8993BE' },
-      { name: 'Python', icon: 'python', color: '#4B8BBE' },
-      { name: 'Java', icon: 'openjdk', color: '#ED8B00' }
+      {
+        name: 'TypeScript',
+        icon: 'typescript',
+        color: '#3178C6',
+        label: 'advanced'
+      },
+      {
+        name: 'JavaScript',
+        icon: 'javascript',
+        color: '#F7DF1E',
+        label: 'advanced'
+      },
+      {
+        name: 'Go',
+        icon: 'go',
+        color: '#00ADD8',
+        label: 'intermediate'
+      },
+      {
+        name: 'PHP',
+        icon: 'php',
+        color: '#8993BE',
+        label: 'intermediate'
+      },
+      {
+        name: 'Rust',
+        icon: 'rust',
+        color: '#DEA584',
+        label: 'basic'
+      },
+      {
+        name: 'Python',
+        icon: 'python',
+        color: '#4B8BBE',
+        label: 'basic'
+      },
+      {
+        name: 'Java',
+        icon: 'openjdk',
+        color: '#ED8B00',
+        label: 'basic'
+      }
     ]
   },
   {
@@ -64,10 +109,15 @@ export const skills = [
     title: 'Frontend',
     titleId: 'Frontend',
     techs: [
-      { name: 'React', icon: 'react', color: '#61DAFB' },
-      { name: 'Next.js', icon: 'nextdotjs', color: '#FFFFFF' },
+      { name: 'React', icon: 'react', color: '#61DAFB', label: 'main' },
+      { name: 'Next.js', icon: 'nextdotjs', color: '#FFFFFF', label: 'main' },
+      {
+        name: 'Tailwind CSS',
+        icon: 'tailwindcss',
+        color: '#06B6D4',
+        label: 'main'
+      },
       { name: 'Vue', icon: 'vuedotjs', color: '#4FC08D' },
-      { name: 'Tailwind CSS', icon: 'tailwindcss', color: '#06B6D4' },
       { name: 'TanStack Query', icon: 'reactquery', color: '#FF4154' },
       { name: 'shadcn/ui', icon: 'shadcnui', color: '#FFFFFF' }
     ]

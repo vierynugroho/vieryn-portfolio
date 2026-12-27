@@ -27,7 +27,7 @@ const aliases: Record<string, string> = {
   tailwind: 'tailwind css'
 };
 
-const TechTags = ({ techs, max }: { techs: string[]; max?: number }) => {
+const TechTags = ({ techs }: { techs: string[] }) => {
   const unique = new Map<string, { label: string; tech?: Tech }>();
   techs.forEach((raw) => {
     const key = raw.trim().toLowerCase();
@@ -38,16 +38,14 @@ const TechTags = ({ techs, max }: { techs: string[]; max?: number }) => {
     }
   });
 
-  // Yang punya logo didahulukan supaya tidak terpotong oleh batas max
-  const all = Array.from(unique.values()).sort(
+  // Yang punya logo ditampilkan lebih dulu
+  const tags = Array.from(unique.values()).sort(
     (a, b) => Number(Boolean(b.tech)) - Number(Boolean(a.tech))
   );
-  const shown = max ? all.slice(0, max) : all;
-  const rest = all.slice(shown.length);
 
   return (
     <ul className="flex flex-wrap gap-1.5 p-0 m-0 list-none">
-      {shown.map(({ label, tech }) => (
+      {tags.map(({ label, tech }) => (
         <li
           key={label}
           className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 text-xs font-medium text-gray-300"
@@ -65,14 +63,6 @@ const TechTags = ({ techs, max }: { techs: string[]; max?: number }) => {
           {label}
         </li>
       ))}
-      {rest.length > 0 && (
-        <li
-          title={rest.map(({ label }) => label).join(', ')}
-          className="px-1 py-1 text-xs font-medium text-gray-400"
-        >
-          +{rest.length}
-        </li>
-      )}
     </ul>
   );
 };

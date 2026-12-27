@@ -1,88 +1,160 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import AnimationContainer from '../utils/AnimationContainer';
 
-const myWorkProcess = [
+// Di layar lebar, langkah 1-3 ke kanan lalu 4-6 kembali ke kiri,
+// sehingga langkah 6 tersambung lagi ke langkah 1 sebagai satu siklus
+const right =
+  'md:top-1/2 md:left-full md:-translate-y-1/2 md:translate-x-0 md:rotate-0';
+const down = 'top-full left-1/2 -translate-x-1/2 rotate-90';
+const left =
+  'md:top-1/2 md:left-auto md:right-full md:-translate-y-1/2 md:translate-x-0 md:rotate-180';
+const up = 'hidden md:block bottom-full left-1/2 -translate-x-1/2 -rotate-90';
+
+const steps = [
   {
-    id: '1',
-    title: 'Meeting',
-    titleId: 'Rapat',
+    title: 'Discover',
+    titleId: 'Analisis kebutuhan',
+    des: 'Meet with you to agree on goals, users, scope, and constraints.',
     desId:
-      'Langkah pertama adalah mengadakan rapat untuk memahami ekspektasi, tujuan, dan kebutuhan proyek. Penting untuk membahas ruang lingkup, sumber daya yang dibutuhkan, dan jadwal penyelesaian proyek.',
-    des: 'The first step is to hold a meeting to learn about your expectations, objectives and project requirements. It is important to discuss the scope of the project, the resources required and the project delivery schedule.',
-    delay: 0.3
+      'Diskusi untuk menyepakati tujuan, pengguna, ruang lingkup, dan batasan.',
+    icon: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',
+    order: 'md:order-1',
+    arrow: `${down} ${right}`
   },
   {
-    id: '2',
-    title: 'Prototyping',
-    titleId: 'Prototyping',
-    desId:
-      'Setelah rencana ditetapkan, desain web mulai dibuat. Mockup disajikan lewat Figma sehingga Anda punya gambaran website dengan warna dan font pilihan, adaptif di semua perangkat, dan mengutamakan kemudahan penggunaan.',
-    des: 'With the action plan already defined, the web designs are made. Through Figma, mockups will be presented so that you have an image of what will be your website with the chosen colors and fonts, adapted for all devices and prioritizing usability.',
-    delay: 0.4
+    title: 'Plan',
+    titleId: 'Perencanaan',
+    des: 'Break the work into a prioritized backlog and short sprints.',
+    desId: 'Memecah pekerjaan menjadi backlog berprioritas dan sprint pendek.',
+    icon: 'M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5',
+    order: 'md:order-2',
+    arrow: `${down} ${right}`
   },
   {
-    id: '3',
-    title: 'SEO and content',
-    titleId: 'SEO dan konten',
+    title: 'Prototype',
+    titleId: 'Prototipe',
+    des: 'Turn ideas into screens and an API design you can review early.',
     desId:
-      'Langkah berikutnya adalah menerapkan strategi SEO dan konten untuk meningkatkan visibilitas website di mesin pencari, sehingga trafik dan kualitas pengunjung meningkat. Strategi konten yang terstruktur juga membantu hasil yang lebih baik dan tahan lama.',
-    des: 'The next step is to implement an SEO and content strategy to help improve a website´s visibility in search engine results, which can generate more traffic and improve the quality of visitors.In addition, a well- structured content strategy can also contribute to better and longer - lasting results.',
-    delay: 0.5
+      'Mengubah ide menjadi tampilan dan rancangan API yang bisa ditinjau lebih awal.',
+    icon: 'M4 4h16v16H4zM4 9h16M10 9v11',
+    order: 'md:order-3',
+    arrow: down
   },
   {
-    id: '4',
-    title: 'Development phase',
-    titleId: 'Tahap pengembangan',
+    title: 'Develop',
+    titleId: 'Pengembangan',
+    des: 'Build the backend and interface in small, reviewable changes.',
     desId:
-      'Setelah desain disetujui, layout dibangun di lingkungan pengujian dan seluruh fungsionalitas diimplementasikan hingga website terbentuk. Jika paket mencakup SEO dan konten, keduanya juga diterapkan di tahap ini.',
-    des: 'Once the design has been approved, the layout will be designed in the test environment and all the functionalities will be implemented so that the website takes shape. In the case that a website with SEO and content has been contracted, they will also be applied in this phase.',
-    delay: 0.6
+      'Membangun backend dan antarmuka lewat perubahan kecil yang mudah ditinjau.',
+    icon: 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
+    order: 'md:order-6',
+    arrow: `${down} ${left}`
   },
   {
-    id: '5',
-    title: 'Test phase',
-    titleId: 'Tahap pengujian',
-    desId:
-      'Website yang bagus juga harus berjalan dengan sempurna, sehingga di tahap ini dilakukan berbagai pengujian untuk memastikannya cepat, aksesibel, intuitif, aman, dan responsif.',
-    des: 'You want a beautiful website, but you also want it to work perfectly, so in this phase we do all kinds of tests to make sure it´s fast, accessible, intuitive, secure, with a good responsive design, etc.',
-    delay: 0.7
+    title: 'Test',
+    titleId: 'Pengujian',
+    des: 'Run test cases and UAT, then trace and fix the bugs found.',
+    desId: 'Menjalankan kasus uji dan UAT, lalu melacak dan memperbaiki bug.',
+    icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5',
+    order: 'md:order-5',
+    arrow: `${down} ${left}`
   },
   {
-    id: '6',
-    title: 'Migration',
-    titleId: 'Migrasi',
-    desId:
-      'Selesai. Selamat, Anda sudah memiliki website buatan saya. Tersedia juga layanan pemeliharaan web agar website selalu diperbarui dan siap digunakan.',
-    des: 'You are done. Congratulations, you have a website created by me. You will also have the option to hire my web maintenance service, so that it is always updated and ready.',
-    delay: 0.8
+    title: 'Release and review',
+    titleId: 'Rilis dan evaluasi',
+    des: 'Deploy, monitor, and collect feedback for the next sprint.',
+    desId: 'Deploy, pantau, dan kumpulkan masukan untuk sprint berikutnya.',
+    icon: 'M12 15V4M7 9l5-5 5 5M4 15v5h16v-5',
+    order: 'md:order-4',
+    arrow: up
   }
 ];
 
 const ProcessWork = () => {
   const { t } = useLanguage();
+
   return (
-    <AnimationContainer customClassName="w-full mb-4">
-      <h2 className="font-bold text-2xl md:text-2xl tracking-tight mb-12 text-white text-start">
+    <AnimationContainer customClassName="w-full mb-12">
+      <h2 className="mb-3 text-2xl font-bold tracking-tight text-white">
         {t('My work process', 'Alur kerja saya')}
       </h2>
+      <p className="mb-8 text-base text-gray-400">
+        {t(
+          'An agile cycle: each release brings feedback that shapes the next sprint.',
+          'Siklus agile: setiap rilis menghasilkan masukan untuk sprint berikutnya.'
+        )}
+      </p>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 mx-auto">
-        {myWorkProcess.map(({ id, title, titleId, des, desId, delay }) => (
-          <AnimationContainer
-            key={id}
-            customClassName="rounded border border-gray-800 hover:border-gray-900 bg-[#080809] p-4 shadow-sm hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] sm:p-6 transition ease"
-            customDelay={delay}
-          >
-            <h3 className="font-bold text-1xl tracking-tight text-white text-start">
-              {t(title, titleId)}
-            </h3>
+      <ol className="grid grid-cols-1 gap-10 p-0 m-0 list-none md:grid-cols-3">
+        {steps.map(
+          ({ title, titleId, des, desId, icon, order, arrow }, index) => (
+            <li
+              key={title}
+              style={{ '--step': index } as CSSProperties}
+              className={`process-step relative box-border rounded-xl border border-white/10 bg-[#0c0c0e] p-4 ${order}`}
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <span className="flex items-center justify-center w-10 h-10 text-indigo-200 rounded-lg process-icon shrink-0 bg-indigo-500/20">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-5 h-5"
+                  >
+                    <path d={icon} pathLength={1} />
+                  </svg>
+                </span>
+                <h3 className="text-base font-semibold leading-snug text-white">
+                  {index + 1}. {t(title, titleId)}
+                </h3>
+              </div>
+              <p className="text-sm leading-relaxed text-gray-400">
+                {t(des, desId)}
+              </p>
 
-            <p className="mt-2 text-base text-gray-400">{t(des, desId)}</p>
-          </AnimationContainer>
-        ))}
-      </div>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`process-arrow absolute w-10 h-10 text-indigo-300 ${arrow}`}
+              >
+                <path d="M6 20h26" className="process-flow" />
+                <path d="M27 14l6 6-6 6" />
+              </svg>
+            </li>
+          )
+        )}
+      </ol>
+
+      <p className="flex items-center justify-center gap-2 mt-6 text-sm font-medium text-indigo-200 md:hidden">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="w-4 h-4"
+        >
+          <path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" />
+        </svg>
+        {t(
+          'Back to step 1 for the next sprint',
+          'Kembali ke langkah 1 untuk sprint berikutnya'
+        )}
+      </p>
     </AnimationContainer>
   );
 };

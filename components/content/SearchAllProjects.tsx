@@ -136,7 +136,7 @@ const SearchAllProjects = () => {
               <h2 className="mb-4 text-xl font-bold tracking-tight text-white">
                 {title}
               </h2>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 [&:has([aria-expanded=true])]:items-start">
                 {items.map((project) => (
                   <CardProject key={project.id} project={project} />
                 ))}
@@ -149,7 +149,7 @@ const SearchAllProjects = () => {
         <button
           type="button"
           onClick={() => setShowAll(true)}
-          className="w-full px-5 -mt-6 text-sm font-semibold text-white transition border border-gray-700 rounded-lg h-11 sm:w-auto ease hover:border-white hover:bg-white/10"
+          className="box-border w-full px-5 -mt-6 text-sm font-semibold text-white transition border border-gray-700 rounded-lg h-11 sm:w-auto ease hover:border-white hover:bg-white/10"
         >
           {t(
             `Show ${others.length - INITIAL_OTHERS} more projects`,
