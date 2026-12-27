@@ -27,15 +27,3 @@ export interface AnimationContainerProps {
   customClassName?: string;
   customDelay?: number;
 }
-
-export interface CardProjectProps {
-  id?: string;
-  title: string;
-  des: string;
-  // category: string[];
-  category: string; // FIX THIS
-  repo: string;
-  link: string;
-  image?: string;
-  featured?: boolean;
-}

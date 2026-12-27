@@ -1,6 +1,6 @@
 'use client';
 
-// Daftar hal yang sedang dipelajari, ditampilkan sebagai chip bergaris putus-putus
+// Daftar hal yang sedang didalami, ditampilkan sebagai chip bergaris putus-putus
 const accents = {
   indigo: 'border-indigo-400/50 text-indigo-200 bg-indigo-500/10',
   emerald: 'border-emerald-400/50 text-emerald-200 bg-emerald-500/10'

@@ -16,143 +16,83 @@ export const qaLearning = [
   { en: 'Test automation', id: 'Otomasi pengujian' }
 ];
 
+// icon = id simbol di public/skills.svg (sumber: simple-icons)
 export const skills = [
+  {
+    title: 'Backend',
+    titleId: 'Backend',
+    techs: [
+      { name: 'Node.js', icon: 'nodedotjs', color: '#5FA04E' },
+      { name: 'NestJS', icon: 'nestjs', color: '#E0234E' },
+      { name: 'Express', icon: 'express', color: '#FFFFFF' },
+      { name: 'Laravel', icon: 'laravel', color: '#FF2D20' },
+      { name: 'Echo', icon: 'go', color: '#00ADD8' },
+      { name: 'Axum', icon: 'rust', color: '#DEA584' },
+      { name: 'Prisma', icon: 'prisma', color: '#FFFFFF' },
+      { name: 'TypeORM', icon: 'typeorm', color: '#FE4B45' },
+      { name: 'Sequelize', icon: 'sequelize', color: '#52B0E7' },
+      { name: 'RabbitMQ', icon: 'rabbitmq', color: '#FF6600' },
+      { name: 'Socket.IO', icon: 'socketdotio', color: '#FFFFFF' }
+    ]
+  },
   {
     title: 'Languages',
     titleId: 'Bahasa pemrograman',
     techs: [
-      'JavaScript',
-      'TypeScript',
-      'Go',
-      'Rust',
-      'PHP',
-      'Python',
-      'Java',
-      'HTML',
-      'CSS'
+      { name: 'TypeScript', icon: 'typescript', color: '#3178C6' },
+      { name: 'JavaScript', icon: 'javascript', color: '#F7DF1E' },
+      { name: 'Go', icon: 'go', color: '#00ADD8' },
+      { name: 'Rust', icon: 'rust', color: '#DEA584' },
+      { name: 'PHP', icon: 'php', color: '#8993BE' },
+      { name: 'Python', icon: 'python', color: '#4B8BBE' },
+      { name: 'Java', icon: 'openjdk', color: '#ED8B00' }
     ]
   },
   {
-    title: 'Frameworks and libraries',
-    titleId: 'Framework dan library',
+    title: 'Databases',
+    titleId: 'Database',
     techs: [
-      'React',
-      'Next',
-      'Express',
-      'Nest',
-      'Vue',
-      'Echo',
-      'Axum',
-      'Laravel',
-      'jQuery'
+      { name: 'PostgreSQL', icon: 'postgresql', color: '#6B8AF0' },
+      { name: 'MySQL', icon: 'mysql', color: '#5B9BD0' },
+      { name: 'MongoDB', icon: 'mongodb', color: '#47A248' },
+      { name: 'Redis', icon: 'redis', color: '#FF4438' },
+      { name: 'Supabase', icon: 'supabase', color: '#3FCF8E' },
+      { name: 'Firebase', icon: 'firebase', color: '#FFA000' }
     ]
   },
   {
-    title: 'Preprocessors, css style, component and motion libraries',
-    titleId: 'Preprocessor, CSS, library komponen dan animasi',
+    title: 'Frontend',
+    titleId: 'Frontend',
     techs: [
-      'EJS',
-      'Scss',
-      'Sass',
-      'Bootstrap',
-      'Tailwind',
-      'Chakra UI',
-      'Material UI',
-      'NextUI',
-      'Framer Motion',
-      'Shadcn',
-      'DaisyUI'
+      { name: 'React', icon: 'react', color: '#61DAFB' },
+      { name: 'Next.js', icon: 'nextdotjs', color: '#FFFFFF' },
+      { name: 'Vue', icon: 'vuedotjs', color: '#4FC08D' },
+      { name: 'Tailwind CSS', icon: 'tailwindcss', color: '#06B6D4' },
+      { name: 'TanStack Query', icon: 'reactquery', color: '#FF4154' },
+      { name: 'shadcn/ui', icon: 'shadcnui', color: '#FFFFFF' }
     ]
   },
   {
-    title: 'Backend stack',
-    titleId: 'Stack backend',
+    title: 'Cloud and DevOps',
+    titleId: 'Cloud dan DevOps',
     techs: [
-      'noSQL',
-      'Node.js',
-      'Express',
-      'NestJS',
-      'MongoDB',
-      'Firebase',
-      'Supabase',
-      'Payment Gateway',
-      'PostgreSQL',
-      'MySQL',
-      'Redis',
-      'Message Broker (RabbitMQ, BullMQ)',
-      'Socket.IO',
-      'Prisma',
-      'TypeORM',
-      'Sequelize',
-      'SQLx',
-      'RESTful API',
-      'Zod'
+      { name: 'Docker', icon: 'docker', color: '#2496ED' },
+      { name: 'AWS', icon: 'amazonwebservices', color: '#FF9900' },
+      { name: 'Google Cloud', icon: 'googlecloud', color: '#4285F4' },
+      { name: 'GitHub Actions', icon: 'githubactions', color: '#2088FF' },
+      { name: 'Sentry', icon: 'sentry', color: '#A78BFA' }
     ]
   },
   {
-    title: 'Frontend stack',
-    titleId: 'Stack frontend',
-    techs: ['ReactJS', 'NextJS', 'TanStack Query', 'React Hook Form', 'Zustand']
-  },
-  {
-    title: 'Softwares and tools',
-    titleId: 'Software dan tools',
+    title: 'Testing and tools',
+    titleId: 'Testing dan tools',
     techs: [
-      'VS Code',
-      'Jira',
-      'Git',
-      'GitHub',
-      'Bitbucket',
-      'ESLint',
-      'Figma',
-      'WordPress',
-      'Elementor',
-      'Docker',
-      'Canva',
-      'Postman',
-      'Apidog',
-      'ClickUp',
-      'Sentry'
+      { name: 'Jest', icon: 'jest', color: '#E0455A' },
+      { name: 'Vitest', icon: 'vitest', color: '#8BC34A' },
+      { name: 'Postman', icon: 'postman', color: '#FF6C37' },
+      { name: 'Jira', icon: 'jira', color: '#2684FF' },
+      { name: 'ClickUp', icon: 'clickup', color: '#7B68EE' },
+      { name: 'Claude Code', icon: 'claude', color: '#D97757' }
     ]
-  },
-  {
-    title: 'Cloud, DevOps and testing',
-    titleId: 'Cloud, DevOps, dan testing',
-    techs: ['AWS', 'GCP', 'GitHub Actions', 'PM2', 'SSH', 'Jest', 'Vitest']
-  },
-  {
-    title: 'Quality assurance',
-    titleId: 'Quality assurance',
-    techs: [
-      'Manual Testing',
-      'Blackbox Testing',
-      'All-Pair Testing',
-      'Test Case Design',
-      'UAT / Beta Testing',
-      'System Usability Scale (SUS)'
-    ]
-  },
-  {
-    title: 'AI-assisted development (supporting tools)',
-    titleId: 'Pemanfaatan AI sebagai tools pendukung',
-    techs: [
-      'Claude Code',
-      'MCP (Model Context Protocol)',
-      'Prompt Engineering',
-      'AI-assisted Debugging',
-      'AI-assisted Code Review',
-      'AI-assisted Documentation',
-      'Task Planning with AI'
-    ]
-  },
-  {
-    title: 'Agile methodologies and coding principles',
-    titleId: 'Metodologi agile dan prinsip coding',
-    techs: ['GitFlow', 'SCRUM', 'Clean Code', 'SOLID', 'Clean Architecture']
-  },
-  {
-    title: 'Currently or interest in learning...',
-    titleId: 'Sedang atau ingin dipelajari...',
-    techs: ['Go', 'Security', 'Manual testing', 'Test automation']
   }
 ];

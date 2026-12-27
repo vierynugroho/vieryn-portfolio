@@ -127,7 +127,7 @@ const PathPicker = () => {
 
               <LearningChips
                 size="sm"
-                label={t('Learning', 'Dipelajari')}
+                label={t('Deepening', 'Didalami')}
                 items={learning}
                 accent={accent2}
               />

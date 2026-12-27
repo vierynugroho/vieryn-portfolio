@@ -5,7 +5,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import ExternalLink from '../ui/ExternalLink';
 import AnimationContainer from '../utils/AnimationContainer';
 import { qaLearning, qaSkills } from '../utils/mySkills';
-import ShowSkills from '../utils/ShowSkills';
+import TechTags from '../utils/TechTags';
 import LearningChips from './LearningChips';
 
 const articleUrl =
@@ -94,7 +94,7 @@ const QaContent = () => {
     },
     {
       title: t('Test automation', 'Otomasi pengujian'),
-      status: t('Currently learning', 'Sedang dipelajari'),
+      status: t('Deepening', 'Sedang didalami'),
       big: 'MySkill',
       des: t(
         'Software Quality Assurance course, covering manual and automation testing.',
@@ -177,15 +177,15 @@ const QaContent = () => {
 
       <AnimationContainer customClassName="w-full mb-8">
         <Heading>{t('QA toolkit', 'Tools dan teknik QA')}</Heading>
-        <div className="flex flex-wrap gap-3 mb-6">
-          <ShowSkills skills={qaSkills} />
+        <div className="mb-6">
+          <TechTags techs={qaSkills} />
         </div>
 
         <div className="mb-8">
           <LearningChips
             label={t(
-              'Currently learning at MySkill',
-              'Sedang dipelajari di MySkill'
+              'Deepening at MySkill',
+              'Sedang didalami di MySkill'
             )}
             items={qaLearning.map(({ en, id }) => t(en, id))}
             accent="emerald"
