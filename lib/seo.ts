@@ -5,8 +5,11 @@ export const SITE_NAME = 'Viery Nugroho';
 export const SITE_TITLE =
   'Viery Nugroho · Fullstack Web Developer & Backend Developer';
 
+/** Lama pengalaman, disamakan dengan CV ("lebih dari tiga tahun") */
+export const EXPERIENCE_YEARS = 3;
+
 export const SITE_DESCRIPTION =
-  'Viery Nugroho is a Fullstack Web Developer and Backend Developer from Indonesia with 4+ years of experience building APIs and web apps with Go, Node.js, TypeScript, Next.js, and PostgreSQL. Open to work: full-time, contract, and freelance, remote or on-site.';
+  `Viery Nugroho is a Fullstack Web Developer and Backend Developer from Indonesia with ${EXPERIENCE_YEARS}+ years of experience building APIs and web apps with Go, Node.js, TypeScript, Next.js, and PostgreSQL. Open to work: full-time, contract, and freelance, remote or on-site.`;
 
 export const SITE_KEYWORDS = [
   'Viery Nugroho',

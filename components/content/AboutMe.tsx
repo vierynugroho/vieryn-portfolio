@@ -2,7 +2,7 @@
 
 import { useLanguage } from '../i18n/LanguageContext';
 import AnimationContainer from '../utils/AnimationContainer';
-import { calculateDuration } from './CurrentTimeLineExp';
+import { EXPERIENCE_YEARS } from '@/lib/seo';
 
 const AboutMe = ({
   showHeading = true,
@@ -12,7 +12,7 @@ const AboutMe = ({
   showFocus?: boolean;
 }) => {
   const { t } = useLanguage();
-  const years = parseInt(calculateDuration('2022-01-01'), 10);
+  const years = EXPERIENCE_YEARS;
 
   const facts = [
     {

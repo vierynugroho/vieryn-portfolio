@@ -7,7 +7,7 @@ import {
   UpworkIcon
 } from '../icons/BrandIcons';
 import AnimationContainer from '../utils/AnimationContainer';
-import { calculateDuration } from './CurrentTimeLineExp';
+import { EXPERIENCE_YEARS } from '@/lib/seo';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const buttonBase =
@@ -15,7 +15,7 @@ const buttonBase =
 
 const Hero = () => {
   const { t } = useLanguage();
-  const years = parseInt(calculateDuration('2022-01-01'), 10);
+  const years = EXPERIENCE_YEARS;
 
   const highlights = [
     { value: `${years}+`, label: t('Years of experience', 'Tahun pengalaman') },

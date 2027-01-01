@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/server';
+import { EXPERIENCE_YEARS } from '@/lib/seo';
 
 // Gambar pratinjau saat link dibagikan (LinkedIn, WhatsApp, X, dll)
 export const alt =
@@ -60,7 +61,7 @@ export default function OpengraphImage() {
             Fullstack Web Developer · Backend Developer
           </div>
           <div style={{ fontSize: 30, color: '#a1a1aa', marginTop: 20 }}>
-            4+ years building APIs and web apps · Remote or on-site
+            {`${EXPERIENCE_YEARS}+ years building APIs and web apps · Remote or on-site`}
           </div>
         </div>
 
